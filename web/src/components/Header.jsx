@@ -1,4 +1,4 @@
-import { CHARGEABILITY_MODES, formatShortDate } from '../utils/formatters';
+import { COUNTRY_LABELS, formatShortDate } from '../utils/formatters';
 
 const NAV_ITEMS = [
   { id: 'briefing', label: 'Weekly Briefing' },
@@ -11,7 +11,6 @@ export default function Header({
   activeTab,
   onSelectTab,
   profile,
-  onSelectChargeability,
   onOpenProfile,
   latestIssueId,
   updatedAt,
@@ -19,6 +18,10 @@ export default function Header({
   totalSignalCount,
 }) {
   const activeTrackCount = (profile.tracked_visas || []).length;
+  const countryLabel =
+    !profile.chargeability || profile.chargeability === 'ALL'
+      ? 'All Countries'
+      : COUNTRY_LABELS[profile.chargeability] || profile.chargeability;
   const isFiltered =
     profile.chargeability !== 'ALL' || filteredSignalCount !== totalSignalCount;
 
@@ -33,25 +36,6 @@ export default function Header({
         </div>
 
         <div className="masthead-actions">
-          <div
-            className="country-switcher"
-            role="group"
-            aria-label="Global country filter"
-          >
-            {CHARGEABILITY_MODES.map((m) => (
-              <button
-                key={m.code}
-                id={`country-switch-${m.code.toLowerCase()}`}
-                type="button"
-                className={`country-switch-btn ${profile.chargeability === m.code ? 'is-active' : ''}`}
-                onClick={() => onSelectChargeability(m.code)}
-                title={`Filter all tabs for ${m.label}`}
-              >
-                {m.short}
-              </button>
-            ))}
-          </div>
-
           <button
             id="open-profile-btn"
             type="button"
@@ -59,7 +43,7 @@ export default function Header({
             onClick={onOpenProfile}
           >
             <span className="profile-summary-mono">
-              {profile.primary_eb_category} · {activeTrackCount} tracks
+              {countryLabel} · {profile.primary_eb_category} · {activeTrackCount} tracks
             </span>
             <span className="badge badge-navy">Profile</span>
           </button>

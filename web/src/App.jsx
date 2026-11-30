@@ -105,7 +105,6 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         profile={profile}
-        onSelectChargeability={handleSelectChargeability}
         onOpenProfile={() => setProfileOpen(true)}
         latestIssueId={snapshot.latest_issue_id}
         updatedAt={snapshot.updated_at}

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header from './components/Header';
 import ProfileDrawer from './components/ProfileDrawer';
 import DigestView from './components/DigestView';
 import VisaBulletinView from './components/VisaBulletinView';
 import SignalFeedView from './components/SignalFeedView';
 import ArchiveView from './components/ArchiveView';
+import { filterSignalsByProfile } from './utils/profileFilter';
 
 const PROFILE_STORAGE_KEY = 'us_tech_immigration_profile_v2';
 
@@ -58,6 +59,11 @@ export default function App() {
       });
   }, []);
 
+  const filteredSignals = useMemo(
+    () => (snapshot && profile ? filterSignalsByProfile(snapshot.signals || [], profile) : []),
+    [snapshot, profile]
+  );
+
   const handleUpdateProfile = (nextProfile) => {
     setProfile(nextProfile);
     try {
@@ -103,7 +109,8 @@ export default function App() {
         onOpenProfile={() => setProfileOpen(true)}
         latestIssueId={snapshot.latest_issue_id}
         updatedAt={snapshot.updated_at}
-        signalCount={(snapshot.signals || []).length}
+        filteredSignalCount={filteredSignals.length}
+        totalSignalCount={(snapshot.signals || []).length}
       />
 
       <main className="main-container">
@@ -111,7 +118,9 @@ export default function App() {
           <DigestView
             snapshot={snapshot}
             profile={profile}
+            filteredSignals={filteredSignals}
             onSelectChargeability={handleSelectChargeability}
+            onOpenProfile={() => setProfileOpen(true)}
             onJumpToTab={setActiveTab}
           />
         )}
@@ -120,10 +129,17 @@ export default function App() {
             snapshot={snapshot}
             profile={profile}
             onUpdateProfile={handleUpdateProfile}
+            onOpenProfile={() => setProfileOpen(true)}
           />
         )}
         {activeTab === 'signals' && (
-          <SignalFeedView snapshot={snapshot} profile={profile} />
+          <SignalFeedView
+            filteredSignals={filteredSignals}
+            totalSignalCount={(snapshot.signals || []).length}
+            profile={profile}
+            onOpenProfile={() => setProfileOpen(true)}
+            onSelectChargeability={handleSelectChargeability}
+          />
         )}
         {activeTab === 'archive' && <ArchiveView snapshot={snapshot} />}
       </main>

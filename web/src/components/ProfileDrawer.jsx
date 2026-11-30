@@ -9,6 +9,8 @@ import {
 export default function ProfileDrawer({ profile, defaultProfile, onUpdate, onClose }) {
   const [copied, setCopied] = useState(false);
 
+  const selectableVisas = ALL_VISA_TRACKS.filter((v) => v !== 'Visa Bulletin');
+
   const toggleVisa = (visa) => {
     const current = new Set(profile.tracked_visas || []);
     if (current.has(visa)) {
@@ -17,6 +19,10 @@ export default function ProfileDrawer({ profile, defaultProfile, onUpdate, onClo
       current.add(visa);
     }
     onUpdate({ ...profile, tracked_visas: Array.from(current) });
+  };
+
+  const selectAllVisas = () => {
+    onUpdate({ ...profile, tracked_visas: selectableVisas });
   };
 
   const handleCopyYaml = async () => {
@@ -46,14 +52,14 @@ export default function ProfileDrawer({ profile, defaultProfile, onUpdate, onClo
       className="overlay-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Configure personal immigration profile"
+      aria-label="Configure global reader profile filter"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className="drawer-panel">
         <div className="drawer-header">
-          <h2>Reader Profile</h2>
+          <h2>Profile Filters</h2>
           <button
             id="close-profile-btn"
             type="button"
@@ -66,14 +72,15 @@ export default function ProfileDrawer({ profile, defaultProfile, onUpdate, onClo
 
         <div className="drawer-body">
           <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-            Choose &ldquo;All Countries&rdquo; for the full global briefing (ROW, India, China,
-            Mexico, Philippines) or select your specific chargeability country, EB category, and
-            priority date. Export <code>config/profile.yaml</code> to sync with GitHub Actions.
+            Your Profile acts as the <strong>single global filter</strong> across{' '}
+            <strong>Weekly Briefing</strong>, <strong>Visa Bulletin</strong>, and{' '}
+            <strong>Signal Feed</strong>. Selecting a country filters out news specific to other
+            countries while keeping country-specific and US-wide rules that apply to you.
           </p>
 
           <div className="field-group">
             <label className="field-label" htmlFor="profile-chargeability">
-              Country of Chargeability / Edition Lens
+              Country of Chargeability
             </label>
             <select
               id="profile-chargeability"
@@ -121,9 +128,21 @@ export default function ProfileDrawer({ profile, defaultProfile, onUpdate, onClo
           </div>
 
           <div className="field-group">
-            <span className="field-label">Tracked Visa Categories</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span className="field-label">
+                Tracked Visa Categories ({(profile.tracked_visas || []).length}/{selectableVisas.length})
+              </span>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                style={{ padding: '2px 8px', fontSize: '0.72rem' }}
+                onClick={selectAllVisas}
+              >
+                Select All
+              </button>
+            </div>
             <div className="chip-row">
-              {ALL_VISA_TRACKS.filter((v) => v !== 'Visa Bulletin').map((visa) => {
+              {selectableVisas.map((visa) => {
                 const active = (profile.tracked_visas || []).includes(visa);
                 return (
                   <button
@@ -173,7 +192,7 @@ export default function ProfileDrawer({ profile, defaultProfile, onUpdate, onClo
               className="btn btn-secondary"
               onClick={() => onUpdate(defaultProfile)}
             >
-              Reset to Global Defaults
+              Reset to All Countries &amp; All Tracks
             </button>
           </div>
         </div>

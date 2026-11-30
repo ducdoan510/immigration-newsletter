@@ -15,20 +15,29 @@ export default function Header({
   onOpenProfile,
   latestIssueId,
   updatedAt,
-  signalCount,
+  filteredSignalCount,
+  totalSignalCount,
 }) {
+  const activeTrackCount = (profile.tracked_visas || []).length;
+  const isFiltered =
+    profile.chargeability !== 'ALL' || filteredSignalCount !== totalSignalCount;
+
   return (
     <header className="masthead">
       <div className="masthead-top">
         <div className="brand-block">
           <span className="brand-kicker">
-            US Tech Immigration Intelligence · All Tracks · Issue {latestIssueId || 'Latest'}
+            US Tech Immigration Intelligence · Issue {latestIssueId || 'Latest'}
           </span>
           <h1 className="brand-title">Immigration Tracker &amp; Weekly Digest</h1>
         </div>
 
         <div className="masthead-actions">
-          <div className="country-switcher" role="group" aria-label="Select country of chargeability">
+          <div
+            className="country-switcher"
+            role="group"
+            aria-label="Global country filter"
+          >
             {CHARGEABILITY_MODES.map((m) => (
               <button
                 key={m.code}
@@ -36,7 +45,7 @@ export default function Header({
                 type="button"
                 className={`country-switch-btn ${profile.chargeability === m.code ? 'is-active' : ''}`}
                 onClick={() => onSelectChargeability(m.code)}
-                title={`View ${m.label}`}
+                title={`Filter all tabs for ${m.label}`}
               >
                 {m.short}
               </button>
@@ -49,7 +58,9 @@ export default function Header({
             className="profile-summary-btn"
             onClick={onOpenProfile}
           >
-            <span className="profile-summary-mono">{profile.primary_eb_category}</span>
+            <span className="profile-summary-mono">
+              {profile.primary_eb_category} · {activeTrackCount} tracks
+            </span>
             <span className="badge badge-navy">Profile</span>
           </button>
         </div>
@@ -69,7 +80,9 @@ export default function Header({
                 onClick={() => onSelectTab(item.id)}
               >
                 {item.label}
-                {item.id === 'signals' && signalCount > 0 ? ` (${signalCount})` : ''}
+                {item.id === 'signals' && totalSignalCount > 0
+                  ? ` (${filteredSignalCount}${isFiltered ? `/${totalSignalCount}` : ''})`
+                  : ''}
               </button>
             ))}
           </div>

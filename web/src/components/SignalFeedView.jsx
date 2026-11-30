@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ALL_VISA_TRACKS, formatShortDate } from '../utils/formatters';
+import { COUNTRY_LABELS, formatShortDate } from '../utils/formatters';
 
 const SOURCE_TYPE_OPTIONS = [
   { id: 'all', label: 'All Sources' },
@@ -9,55 +9,24 @@ const SOURCE_TYPE_OPTIONS = [
   { id: 'community', label: 'Tech Community (HN)' },
 ];
 
-const REGION_OPTIONS = [
-  { id: 'ALL', label: 'All Regions' },
-  { id: 'VIETNAM', label: 'Vietnam' },
-  { id: 'INDIA', label: 'India' },
-  { id: 'CHINA', label: 'China' },
-  { id: 'MEXICO', label: 'Mexico' },
-  { id: 'PHILIPPINES', label: 'Philippines' },
-];
-
-export default function SignalFeedView({ snapshot, profile }) {
+export default function SignalFeedView({
+  filteredSignals,
+  totalSignalCount,
+  profile,
+  onOpenProfile,
+  onSelectChargeability,
+}) {
   const [search, setSearch] = useState('');
-  const [selectedVisa, setSelectedVisa] = useState('ALL');
   const [selectedSourceType, setSelectedSourceType] = useState('all');
-  const [regionOverride, setRegionOverride] = useState(null);
 
-  const headerRegion =
-    profile.chargeability && ['INDIA', 'CHINA'].includes(profile.chargeability)
-      ? profile.chargeability
-      : 'ALL';
-  const selectedRegion = regionOverride ?? headerRegion;
+  const charge = profile.chargeability || 'ALL';
+  const countryLabel = charge === 'ALL' ? 'All Countries' : COUNTRY_LABELS[charge] || charge;
 
-  const signals = useMemo(() => snapshot.signals || [], [snapshot.signals]);
-
-  const visaCounts = useMemo(() => {
-    const counts = {};
-    for (const s of signals) {
-      for (const t of s.visa_tags || []) {
-        counts[t] = (counts[t] || 0) + 1;
-      }
-    }
-    return counts;
-  }, [signals]);
-
-  const filtered = useMemo(() => {
+  const visibleSignals = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const mySet = new Set(profile.tracked_visas || []);
-
-    return signals.filter((s) => {
+    return (filteredSignals || []).filter((s) => {
       if (selectedSourceType !== 'all' && s.source_type !== selectedSourceType) {
         return false;
-      }
-      if (selectedRegion !== 'ALL') {
-        const regions = s.region_tags || [];
-        if (!regions.includes(selectedRegion)) return false;
-      }
-      if (selectedVisa === 'MY_PROFILE') {
-        if (!(s.visa_tags || []).some((t) => mySet.has(t))) return false;
-      } else if (selectedVisa !== 'ALL') {
-        if (!(s.visa_tags || []).includes(selectedVisa)) return false;
       }
       if (q) {
         const hay = `${s.title} ${s.summary || ''} ${s.source} ${s.agency || ''} ${(s.visa_tags || []).join(' ')} ${(s.region_tags || []).join(' ')}`.toLowerCase();
@@ -65,33 +34,20 @@ export default function SignalFeedView({ snapshot, profile }) {
       }
       return true;
     });
-  }, [signals, search, selectedVisa, selectedSourceType, selectedRegion, profile.tracked_visas]);
+  }, [filteredSignals, search, selectedSourceType]);
 
   return (
     <div>
-      <section className="sheet feed-controls" aria-label="Filter immigration signals">
+      <section className="sheet feed-controls" aria-label="Search immigration signals">
         <div className="feed-search-row">
           <input
             id="signal-search-input"
             type="search"
             className="search-input"
-            placeholder="Search H-1B, H-4 EAD, F-1 STEM OPT, Day 1 CPT, J-1, L-1, O-1, PERM, India, China..."
+            placeholder={`Search within ${countryLabel} signals (keywords, agencies, forms)...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <select
-            id="signal-region-select"
-            className="field-select"
-            aria-label="Filter by region or country"
-            value={selectedRegion}
-            onChange={(e) => setRegionOverride(e.target.value)}
-          >
-            {REGION_OPTIONS.map((opt) => (
-              <option key={opt.id} value={opt.id}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
           <select
             id="signal-source-select"
             className="field-select"
@@ -107,43 +63,68 @@ export default function SignalFeedView({ snapshot, profile }) {
           </select>
         </div>
 
-        <div className="chip-row" role="group" aria-label="Filter by visa category">
-          <button
-            type="button"
-            className={`filter-chip ${selectedVisa === 'ALL' ? 'is-selected' : ''}`}
-            onClick={() => setSelectedVisa('ALL')}
-          >
-            All ({signals.length})
-          </button>
-          <button
-            type="button"
-            className={`filter-chip ${selectedVisa === 'MY_PROFILE' ? 'is-selected' : ''}`}
-            onClick={() => setSelectedVisa('MY_PROFILE')}
-          >
-            My Tracked Visas
-          </button>
-          {ALL_VISA_TRACKS.map((visa) => (
+        {/* Read-only summary of the active global Profile filter (no duplicate visa/region pickers) */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            flexWrap: 'wrap',
+            fontSize: '0.82rem',
+            color: 'var(--ink-secondary)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span className="field-label" style={{ marginRight: '2px' }}>
+              Active Profile Filter:
+            </span>
+            <span className="badge badge-navy">{countryLabel}</span>
+            <span className="badge badge-neutral">
+              {(profile.tracked_visas || []).length} visa tracks
+            </span>
+            {charge !== 'ALL' && (
+              <span style={{ color: 'var(--ink-muted)', fontSize: '0.78rem' }}>
+                (Showing {countryLabel} + applicable US-wide rules; hiding other-country-only news)
+              </span>
+            )}
+          </div>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            {charge !== 'ALL' && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+                onClick={() => onSelectChargeability('ALL')}
+              >
+                Show All Countries
+              </button>
+            )}
             <button
-              key={visa}
               type="button"
-              className={`filter-chip ${selectedVisa === visa ? 'is-selected' : ''}`}
-              onClick={() => setSelectedVisa(visa)}
+              className="btn btn-secondary"
+              style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+              onClick={onOpenProfile}
             >
-              {visa} {visaCounts[visa] ? `(${visaCounts[visa]})` : ''}
+              Edit Profile Filters
             </button>
-          ))}
+          </div>
         </div>
       </section>
 
       <div className="section-rule">
-        <h2>Live Monitored Signals</h2>
+        <h2>
+          {charge === 'ALL'
+            ? 'All Monitored Signals'
+            : `Signals for ${countryLabel}`}
+        </h2>
         <span className="section-rule-meta">
-          Showing {filtered.length} of {signals.length} verified items
+          Showing {visibleSignals.length} of {filteredSignals.length} profile-matched ({totalSignalCount} total)
         </span>
       </div>
 
       <section className="sheet feed-list" aria-label="Signal results">
-        {filtered.map((item) => (
+        {visibleSignals.map((item) => (
           <article key={item.id} className="feed-card">
             <div className="feed-card-top">
               <div className="feed-source-meta">
@@ -202,9 +183,9 @@ export default function SignalFeedView({ snapshot, profile }) {
           </article>
         ))}
 
-        {filtered.length === 0 && (
+        {visibleSignals.length === 0 && (
           <div style={{ padding: '36px 24px', textAlign: 'center', color: 'var(--ink-muted)' }}>
-            No signals match your current filters. Try switching Region to &ldquo;All Regions&rdquo; or Visa Track to &ldquo;All&rdquo;.
+            No signals match your search and active Profile filters. Try clearing the search box or adjusting your tracked visas in Profile.
           </div>
         )}
       </section>

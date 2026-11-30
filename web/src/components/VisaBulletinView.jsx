@@ -29,7 +29,7 @@ function cutoffToYearFloat(val, bulletinMonth) {
   return y + (m - 1) / 12 + ((d || 1) - 1) / 365;
 }
 
-function CutoffTrendChart({ history, category, countriesToPlot, chartType }) {
+function CutoffTrendChart({ history, category, countriesToPlot, chartType, customLabel }) {
   const seriesList = useMemo(() => {
     return countriesToPlot.map((country) => {
       const points = (history || []).map((b) => {
@@ -43,12 +43,15 @@ function CutoffTrendChart({ history, category, countriesToPlot, chartType }) {
       });
       return {
         country,
-        label: COUNTRY_LABELS[country] || country,
+        label:
+          countriesToPlot.length === 1 && customLabel
+            ? customLabel
+            : COUNTRY_LABELS[country] || country,
         color: SERIES_COLORS[country] || '#1A365D',
         points,
       };
     });
-  }, [history, category, countriesToPlot, chartType]);
+  }, [history, category, countriesToPlot, chartType, customLabel]);
 
   const allNumeric = seriesList.flatMap((s) =>
     s.points.filter((p) => p.yVal !== null).map((p) => p.yVal)
@@ -206,30 +209,32 @@ function CutoffTrendChart({ history, category, countriesToPlot, chartType }) {
   );
 }
 
-export default function VisaBulletinView({ snapshot, profile, onUpdateProfile }) {
+export default function VisaBulletinView({
+  snapshot,
+  profile,
+  onUpdateProfile,
+  onOpenProfile,
+}) {
   const vb = snapshot.visa_bulletin;
   const [chartType, setChartType] = useState('final_action');
-  const [selectedCat, setSelectedCat] = useState(profile.primary_eb_category || 'EB-2');
-  const [checkerCountryOverride, setCheckerCountryOverride] = useState('');
-  const [compareMode, setCompareMode] = useState(profile.chargeability === 'ALL');
 
-  const resolvedCountry =
-    checkerCountryOverride || resolveDosCountry(profile.chargeability);
-  const activeDosColumn =
-    profile.chargeability && profile.chargeability !== 'ALL'
-      ? resolveDosCountry(profile.chargeability)
-      : '';
+  const charge = profile.chargeability || 'ALL';
+  const isAllMode = charge === 'ALL';
+  const dosCountry = resolveDosCountry(charge);
+  const countryLabel = isAllMode ? 'Rest of World' : COUNTRY_LABELS[charge] || charge;
+  const primaryCat = profile.primary_eb_category || 'EB-2';
 
   const activeChartData = vb.latest[chartType] || {};
   const activeDeltas = vb.deltas?.[chartType] || {};
   const analytics = vb.backlog_analytics?.by_country || {};
+  const singleCountryAnalytics = analytics[dosCountry];
 
-  const faCutoff = vb.latest.final_action?.[selectedCat]?.[resolvedCountry];
-  const dffCutoff = vb.latest.dates_for_filing?.[selectedCat]?.[resolvedCountry];
+  const faCutoff = vb.latest.final_action?.[primaryCat]?.[dosCountry];
+  const dffCutoff = vb.latest.dates_for_filing?.[primaryCat]?.[dosCountry];
   const faCheck = checkPriorityDate(profile.priority_date, faCutoff);
   const dffCheck = checkPriorityDate(profile.priority_date, dffCutoff);
 
-  const countriesToPlot = compareMode ? ['ROW', 'CHINA', 'INDIA'] : [resolvedCountry];
+  const countriesToPlot = isAllMode ? ['ROW', 'CHINA', 'INDIA'] : [dosCountry];
 
   return (
     <div>
@@ -246,15 +251,16 @@ export default function VisaBulletinView({ snapshot, profile, onUpdateProfile })
               letterSpacing: '-0.02em',
             }}
           >
-            {vb.latest.label} Employment-Based Visa Bulletin
+            {vb.latest.label} Visa Bulletin
+            {!isAllMode ? ` — ${countryLabel}` : ' (All Countries)'}
           </h2>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <span className="badge badge-forward">
               USCIS I-485 Chart: {vb.latest.uscis_chart}
             </span>
-            {profile.chargeability === 'VIETNAM' && (
+            {charge === 'VIETNAM' && (
               <span className="badge badge-navy">
-                Vietnam uses Rest of World (ROW) cutoffs
+                Vietnam uses DOS Rest of World (ROW) cutoffs
               </span>
             )}
             <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
@@ -267,63 +273,55 @@ export default function VisaBulletinView({ snapshot, profile, onUpdateProfile })
         </div>
 
         <div className="vb-controls">
-          <div className="segmented" role="group" aria-label="Visa Bulletin chart selector">
-            <button
-              id="chart-final-action-btn"
-              type="button"
-              className={`segmented-btn ${chartType === 'final_action' ? 'is-active' : ''}`}
-              onClick={() => setChartType('final_action')}
-            >
-              Final Action Dates
-            </button>
-            <button
-              id="chart-filing-btn"
-              type="button"
-              className={`segmented-btn ${chartType === 'dates_for_filing' ? 'is-active' : ''}`}
-              onClick={() => setChartType('dates_for_filing')}
-            >
-              Dates for Filing
-            </button>
-          </div>
+          {isAllMode && (
+            <div className="segmented" role="group" aria-label="Visa Bulletin chart selector">
+              <button
+                id="chart-final-action-btn"
+                type="button"
+                className={`segmented-btn ${chartType === 'final_action' ? 'is-active' : ''}`}
+                onClick={() => setChartType('final_action')}
+              >
+                Final Action Dates
+              </button>
+              <button
+                id="chart-filing-btn"
+                type="button"
+                className={`segmented-btn ${chartType === 'dates_for_filing' ? 'is-active' : ''}`}
+                onClick={() => setChartType('dates_for_filing')}
+              >
+                Dates for Filing
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Interactive Priority Date Checker */}
-      <section className="sheet checker-grid" aria-label="Priority Date Eligibility Checker">
-        <div className="field-group">
-          <label className="field-label" htmlFor="checker-cat">
-            EB Category
-          </label>
-          <select
-            id="checker-cat"
-            className="field-select"
-            value={selectedCat}
-            onChange={(e) => setSelectedCat(e.target.value)}
+      {/* Priority Date Checker driven strictly by active Profile (no duplicate Country/EB dropdowns) */}
+      <section
+        className="sheet"
+        style={{
+          padding: '18px 22px',
+          marginBottom: '22px',
+          display: 'grid',
+          gridTemplateColumns: 'minmax(200px, 1fr) minmax(180px, 220px) minmax(240px, 1.5fr)',
+          gap: '16px',
+          alignItems: 'center',
+        }}
+        aria-label="Priority Date Eligibility Checker"
+      >
+        <div>
+          <span className="field-label">Active Profile Track</span>
+          <div style={{ marginTop: '4px', fontWeight: 600, fontSize: '0.94rem' }}>
+            {EB_CATEGORY_LABELS[primaryCat]} · {countryLabel}
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ marginTop: '8px', padding: '4px 10px', fontSize: '0.74rem' }}
+            onClick={onOpenProfile}
           >
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {EB_CATEGORY_LABELS[c]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="field-group">
-          <label className="field-label" htmlFor="checker-country">
-            Chargeability
-          </label>
-          <select
-            id="checker-country"
-            className="field-select"
-            value={resolvedCountry}
-            onChange={(e) => setCheckerCountryOverride(e.target.value)}
-          >
-            {COUNTRIES.map((c) => (
-              <option key={c} value={c}>
-                {c === 'ROW' ? 'Rest of World (incl. Vietnam)' : COUNTRY_LABELS[c]}
-              </option>
-            ))}
-          </select>
+            Change Track in Profile
+          </button>
         </div>
 
         <div className="field-group">
@@ -351,185 +349,309 @@ export default function VisaBulletinView({ snapshot, profile, onUpdateProfile })
         </div>
       </section>
 
-      {/* Full Visa Bulletin Matrix Table */}
-      <section className="sheet data-table-wrap" aria-label="Employment-Based Cutoff Table">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Category</th>
-              {COUNTRIES.map((c) => (
-                <th
-                  key={c}
-                  style={
-                    c === activeDosColumn
-                      ? { color: 'var(--navy)', fontWeight: 700 }
-                      : undefined
-                  }
-                >
-                  {c === 'ROW' && profile.chargeability === 'VIETNAM'
-                    ? 'Rest of World (Vietnam)'
-                    : COUNTRY_LABELS[c]}
-                  {c === activeDosColumn ? ' ★' : ''}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {CATEGORIES.map((cat) => {
-              const isProfileRow = cat === profile.primary_eb_category;
-              return (
-                <tr key={cat} className={isProfileRow ? 'is-profile-row' : ''}>
+      {/* Single-Country Focused Table vs Full 5-Country Matrix (when ALL is active) */}
+      {isAllMode ? (
+        <>
+          <section className="sheet data-table-wrap" aria-label="Employment-Based Cutoff Table">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  {COUNTRIES.map((c) => (
+                    <th key={c}>{COUNTRY_LABELS[c]}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {CATEGORIES.map((cat) => (
+                  <tr key={cat} className={cat === primaryCat ? 'is-profile-row' : ''}>
+                    <td>
+                      <strong>{cat}</strong>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                        {EB_CATEGORY_LABELS[cat].replace(`${cat} `, '')}
+                      </div>
+                    </td>
+                    {COUNTRIES.map((country) => {
+                      const val = activeChartData?.[cat]?.[country] || '—';
+                      const delta = activeDeltas?.[cat]?.[country];
+                      return (
+                        <td key={country}>
+                          <span
+                            className="cell-date"
+                            style={
+                              val === 'C'
+                                ? { color: 'var(--forest)' }
+                                : val === 'U'
+                                ? { color: 'var(--crimson)' }
+                                : undefined
+                            }
+                          >
+                            {formatCutoff(val)}
+                          </span>
+                          {delta && (
+                            <span className={`cell-delta ${delta.direction}`}>
+                              {delta.label}
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+                <tr style={{ background: 'var(--forest-soft)' }}>
                   <td>
-                    <strong>{cat}</strong>
-                    <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-                      {EB_CATEGORY_LABELS[cat].replace(`${cat} `, '')}
+                    <strong style={{ color: 'var(--forest)' }}>EB-5 Set-Asides</strong>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--ink-secondary)' }}>
+                      Rural 20% · High-Unemp. 10% · Infra 2%
                     </div>
                   </td>
-                  {COUNTRIES.map((country) => {
-                    const val = activeChartData?.[cat]?.[country] || '—';
-                    const delta = activeDeltas?.[cat]?.[country];
-                    return (
-                      <td key={country}>
-                        <span
-                          className="cell-date"
-                          style={
-                            val === 'C'
-                              ? { color: 'var(--forest)' }
-                              : val === 'U'
-                              ? { color: 'var(--crimson)' }
-                              : undefined
-                          }
-                        >
-                          {formatCutoff(val)}
-                        </span>
-                        {delta && (
-                          <span className={`cell-delta ${delta.direction}`}>
-                            {delta.label}
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
+                  {COUNTRIES.map((country) => (
+                    <td key={country}>
+                      <span className="cell-date" style={{ color: 'var(--forest)' }}>
+                        Current (C)
+                      </span>
+                      <span className="cell-delta forward">Concurrent I-485</span>
+                    </td>
+                  ))}
                 </tr>
-              );
-            })}
-            <tr style={{ background: 'var(--forest-soft)' }}>
-              <td>
-                <strong style={{ color: 'var(--forest)' }}>EB-5 Set-Asides</strong>
-                <div style={{ fontSize: '0.74rem', color: 'var(--ink-secondary)' }}>
-                  Rural 20% · High-Unemp. 10% · Infra 2%
-                </div>
-              </td>
-              {COUNTRIES.map((country) => (
-                <td key={country}>
+              </tbody>
+            </table>
+          </section>
+
+          {Object.keys(analytics).length > 0 && (
+            <section className="sheet chart-panel" aria-label="Multi-country backlog comparison">
+              <div className="section-rule">
+                <h3>Backlog Gap, 12-Month Velocity &amp; EB-2 vs EB-3 Spread ({primaryCat})</h3>
+                <span className="section-rule-meta">
+                  {vb.backlog_analytics?.baseline_label} → {vb.latest.label}
+                </span>
+              </div>
+
+              <div className="data-table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Chargeability</th>
+                      <th>{primaryCat} Final Action</th>
+                      <th>{primaryCat} Filing</th>
+                      <th>Cutoff Backlog Gap</th>
+                      <th>12-Mo Net Move</th>
+                      <th>EB-2 vs EB-3 Spread</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COUNTRIES.map((c) => {
+                      const rowStats = analytics[c]?.categories?.[primaryCat];
+                      const spread = analytics[c]?.eb2_vs_eb3;
+                      return (
+                        <tr key={c}>
+                          <td>
+                            <strong>{COUNTRY_LABELS[c]}</strong>
+                          </td>
+                          <td>
+                            <span className="cell-date">{formatCutoff(rowStats?.final_action)}</span>
+                          </td>
+                          <td>
+                            <span className="cell-date">{formatCutoff(rowStats?.dates_for_filing)}</span>
+                          </td>
+                          <td>
+                            <span
+                              className={`badge ${
+                                rowStats?.backlog_label === 'Current'
+                                  ? 'badge-forward'
+                                  : rowStats?.backlog_years >= 5
+                                  ? 'badge-warn'
+                                  : 'badge-neutral'
+                              }`}
+                            >
+                              {rowStats?.backlog_label || '—'}
+                            </span>
+                          </td>
+                          <td>
+                            <span className={`cell-delta ${rowStats?.ytd_delta?.direction || 'held'}`}>
+                              {rowStats?.ytd_delta?.label || '—'}
+                            </span>
+                          </td>
+                          <td style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
+                            {spread?.note || '—'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <section className="sheet data-table-wrap" aria-label={`${countryLabel} Visa Bulletin Table`}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Final Action (Approval)</th>
+                <th>Dates for Filing (I-485)</th>
+                <th>Backlog Gap</th>
+                <th>12-Mo Net Move</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CATEGORIES.map((cat) => {
+                const faVal = vb.latest.final_action?.[cat]?.[dosCountry] || '—';
+                const dffVal = vb.latest.dates_for_filing?.[cat]?.[dosCountry] || '—';
+                const faDelta = vb.deltas?.final_action?.[cat]?.[dosCountry];
+                const dffDelta = vb.deltas?.dates_for_filing?.[cat]?.[dosCountry];
+                const catStats = singleCountryAnalytics?.categories?.[cat];
+                return (
+                  <tr key={cat} className={cat === primaryCat ? 'is-profile-row' : ''}>
+                    <td>
+                      <strong>{cat}</strong>
+                      {cat === primaryCat && (
+                        <span className="badge badge-navy" style={{ marginLeft: '6px' }}>
+                          Profile
+                        </span>
+                      )}
+                      <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                        {EB_CATEGORY_LABELS[cat].replace(`${cat} `, '')}
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        className="cell-date"
+                        style={
+                          faVal === 'C'
+                            ? { color: 'var(--forest)' }
+                            : faVal === 'U'
+                            ? { color: 'var(--crimson)' }
+                            : undefined
+                        }
+                      >
+                        {formatCutoff(faVal)}
+                      </span>
+                      {faDelta && (
+                        <span className={`cell-delta ${faDelta.direction}`}>
+                          {faDelta.label} vs {vb.previous_label}
+                        </span>
+                      )}
+                    </td>
+                    <td>
+                      <span
+                        className="cell-date"
+                        style={
+                          dffVal === 'C'
+                            ? { color: 'var(--forest)' }
+                            : dffVal === 'U'
+                            ? { color: 'var(--crimson)' }
+                            : undefined
+                        }
+                      >
+                        {formatCutoff(dffVal)}
+                      </span>
+                      {dffDelta && (
+                        <span className={`cell-delta ${dffDelta.direction}`}>
+                          {dffDelta.label}
+                        </span>
+                      )}
+                    </td>
+                    <td>
+                      <span
+                        className={`badge ${
+                          catStats?.backlog_label === 'Current'
+                            ? 'badge-forward'
+                            : catStats?.backlog_years >= 5
+                            ? 'badge-warn'
+                            : 'badge-neutral'
+                        }`}
+                      >
+                        {catStats?.backlog_label || '—'}
+                      </span>
+                    </td>
+                    <td>
+                      <span className={`cell-delta ${catStats?.ytd_delta?.direction || 'held'}`}>
+                        {catStats?.ytd_delta?.label || '—'}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+              <tr style={{ background: 'var(--forest-soft)' }}>
+                <td>
+                  <strong style={{ color: 'var(--forest)' }}>EB-5 Set-Asides</strong>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--ink-secondary)' }}>
+                    Rural 20% · High-Unemp. 10% · Infra 2%
+                  </div>
+                </td>
+                <td>
+                  <span className="cell-date" style={{ color: 'var(--forest)' }}>
+                    Current (C)
+                  </span>
+                </td>
+                <td>
                   <span className="cell-date" style={{ color: 'var(--forest)' }}>
                     Current (C)
                   </span>
                   <span className="cell-delta forward">Concurrent I-485</span>
                 </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
-      </section>
+                <td>
+                  <span className="badge badge-forward">Current</span>
+                </td>
+                <td>
+                  <span className="cell-delta held">No backlog</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-      {/* Multi-Country Backlog & EB-2 vs EB-3 Arbitrage Analytics */}
-      {Object.keys(analytics).length > 0 && (
-        <section className="sheet chart-panel" aria-label="Multi-country backlog and velocity comparison">
-          <div className="section-rule">
-            <h3>Backlog Gap, 12-Month Velocity &amp; EB-2 vs EB-3 Spread ({selectedCat})</h3>
-            <span className="section-rule-meta">
-              {vb.backlog_analytics?.baseline_label} → {vb.latest.label}
-            </span>
-          </div>
-
-          <div className="data-table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Chargeability</th>
-                  <th>{selectedCat} Final Action</th>
-                  <th>{selectedCat} Filing</th>
-                  <th>Cutoff Backlog Gap</th>
-                  <th>12-Mo Net Move</th>
-                  <th>EB-2 vs EB-3 Spread</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COUNTRIES.map((c) => {
-                  const rowStats = analytics[c]?.categories?.[selectedCat];
-                  const spread = analytics[c]?.eb2_vs_eb3;
-                  return (
-                    <tr key={c} className={c === activeDosColumn ? 'is-profile-row' : ''}>
-                      <td>
-                        <strong>{COUNTRY_LABELS[c]}</strong>
-                      </td>
-                      <td>
-                        <span className="cell-date">{formatCutoff(rowStats?.final_action)}</span>
-                      </td>
-                      <td>
-                        <span className="cell-date">{formatCutoff(rowStats?.dates_for_filing)}</span>
-                      </td>
-                      <td>
-                        <span
-                          className={`badge ${
-                            rowStats?.backlog_label === 'Current'
-                              ? 'badge-forward'
-                              : rowStats?.backlog_years >= 5
-                              ? 'badge-warn'
-                              : 'badge-neutral'
-                          }`}
-                        >
-                          {rowStats?.backlog_label || '—'}
-                        </span>
-                      </td>
-                      <td>
-                        <span className={`cell-delta ${rowStats?.ytd_delta?.direction || 'held'}`}>
-                          {rowStats?.ytd_delta?.label || '—'}
-                        </span>
-                      </td>
-                      <td style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
-                        {spread?.note || '—'}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          {singleCountryAnalytics?.eb2_vs_eb3?.note && (
+            <div
+              style={{
+                padding: '12px 16px',
+                background: 'var(--bg-inset)',
+                borderTop: '1px solid var(--border-subtle)',
+                fontSize: '0.84rem',
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              <strong>EB-2 vs EB-3 ({countryLabel}):</strong> {singleCountryAnalytics.eb2_vs_eb3.note}
+            </div>
+          )}
         </section>
       )}
 
-      {/* Historical Trend Chart (Single Country OR ROW vs China vs India comparison) */}
+      {/* Historical Trend Chart automatically driven by active Profile */}
       <section className="sheet chart-panel" aria-label="Historical Visa Bulletin Movement">
         <div className="section-rule">
           <h3>
-            12-Month Cutoff Progression — {selectedCat}{' '}
-            {compareMode ? '(ROW vs China vs India)' : `(${COUNTRY_LABELS[resolvedCountry]})`}
+            12-Month Cutoff Progression — {primaryCat}{' '}
+            {isAllMode ? '(ROW vs China vs India)' : `(${countryLabel})`}
           </h3>
-          <div className="segmented">
-            <button
-              type="button"
-              className={`segmented-btn ${compareMode ? 'is-active' : ''}`}
-              onClick={() => setCompareMode(true)}
-            >
-              Compare ROW · China · India
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${!compareMode ? 'is-active' : ''}`}
-              onClick={() => setCompareMode(false)}
-            >
-              Single Country ({resolvedCountry})
-            </button>
-          </div>
+          {!isAllMode && (
+            <div className="segmented">
+              <button
+                type="button"
+                className={`segmented-btn ${chartType === 'final_action' ? 'is-active' : ''}`}
+                onClick={() => setChartType('final_action')}
+              >
+                Final Action
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${chartType === 'dates_for_filing' ? 'is-active' : ''}`}
+                onClick={() => setChartType('dates_for_filing')}
+              >
+                Dates for Filing
+              </button>
+            </div>
+          )}
         </div>
 
         <CutoffTrendChart
           history={vb.history}
-          category={selectedCat}
+          category={primaryCat}
           countriesToPlot={countriesToPlot}
           chartType={chartType}
+          customLabel={!isAllMode ? countryLabel : null}
         />
 
         <div

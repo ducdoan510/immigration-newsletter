@@ -80,7 +80,8 @@ export default function ArchiveView({ snapshot }) {
         >
           <div>
             <span className="brand-kicker">
-              Issue {activeIssue.issue_id} · Mode: {activeIssue.generation_mode}
+              Issue {activeIssue.issue_id} · Full All-Country Archive Edition · Mode:{' '}
+              {activeIssue.generation_mode}
             </span>
             <h2
               style={{

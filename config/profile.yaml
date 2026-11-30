@@ -1,0 +1,44 @@
+# US Tech Immigration Tracker & Weekly Digest Configuration
+# Configured for a broad multi-country readership (ROW, India, China, Mexico, Philippines)
+# across all major employment, student, exchange, and green card visa categories.
+
+profile:
+  name: "US Tech Immigration Digest — All Tracks"
+  # Default view mode: ALL (multi-country briefing) | ROW | VIETNAM | INDIA | CHINA | MEXICO | PHILIPPINES
+  chargeability: "ALL"
+  # Chargeability areas featured in every weekly briefing & country spotlight
+  focus_chargeabilities:
+    - "ROW"
+    - "INDIA"
+    - "CHINA"
+    - "MEXICO"
+    - "PHILIPPINES"
+  # Primary green card track for personal priority-date highlighting: EB-1, EB-2, EB-3, EB-3-OW, EB-4, EB-5
+  primary_eb_category: "EB-2"
+  # Optional priority date in YYYY-MM-DD format (leave empty "" for general edition)
+  priority_date: ""
+  # Visa categories tracked across official, law firm, news, and community feeds:
+  tracked_visas:
+    - "H-1B"
+    - "H-4 EAD"
+    - "F-1"
+    - "Day 1 CPT"
+    - "J-1"
+    - "L-1"
+    - "O-1"
+    - "EB-1"
+    - "EB-2"
+    - "EB-3"
+    - "EB-5"
+    - "PERM"
+    - "Policy"
+
+digest:
+  # Lookback window in days for weekly policy & news aggregation
+  lookback_days: 14
+  # Maximum stories to highlight in the weekly briefing
+  max_featured_stories: 16
+  # Maximum raw items to retain in the web dashboard signal feed
+  max_feed_items: 120
+  # Subject prefix for weekly email delivery
+  email_subject_prefix: "[US Tech Immigration Digest]"

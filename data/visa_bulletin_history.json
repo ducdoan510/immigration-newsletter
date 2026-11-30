@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "source": "U.S. Department of State Bureau of Consular Affairs & USCIS Adjustment of Status Filing Charts",
+  "bulletins": [
+    {
+      "month": "2026-01",
+      "label": "January 2026",
+      "fiscal_year": 2026,
+      "released_date": "2025-12-12",
+      "uscis_chart": "Dates for Filing",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html",
+      "notes": [
+        "USCIS accepted Dates for Filing for employment-based adjustment of status applications."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-02-01", "INDIA": "2023-02-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2024-04-01", "CHINA": "2021-09-01", "INDIA": "2013-07-15", "MEXICO": "2024-04-01", "PHILIPPINES": "2024-04-01" },
+        "EB-3": { "ROW": "2023-04-22", "CHINA": "2021-05-01", "INDIA": "2013-11-15", "MEXICO": "2023-04-22", "PHILIPPINES": "2023-04-22" },
+        "EB-3-OW": { "ROW": "2021-07-15", "CHINA": "2017-12-08", "INDIA": "2013-11-15", "MEXICO": "2021-07-15", "PHILIPPINES": "2021-07-15" },
+        "EB-4": { "ROW": "2021-01-01", "CHINA": "2021-01-01", "INDIA": "2021-01-01", "MEXICO": "2021-01-01", "PHILIPPINES": "2021-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-08-15", "INDIA": "2022-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-08-01", "INDIA": "2023-08-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2024-10-15", "CHINA": "2022-01-01", "INDIA": "2013-12-01", "MEXICO": "2024-10-15", "PHILIPPINES": "2024-10-15" },
+        "EB-3": { "ROW": "2023-07-01", "CHINA": "2022-01-01", "INDIA": "2014-08-15", "MEXICO": "2023-07-01", "PHILIPPINES": "2023-07-01" },
+        "EB-3-OW": { "ROW": "2021-12-01", "CHINA": "2018-10-01", "INDIA": "2014-08-15", "MEXICO": "2021-12-01", "PHILIPPINES": "2021-12-01" },
+        "EB-4": { "ROW": "2021-03-15", "CHINA": "2021-03-15", "INDIA": "2021-03-15", "MEXICO": "2021-03-15", "PHILIPPINES": "2021-03-15" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-10-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    },
+    {
+      "month": "2026-04",
+      "label": "April 2026",
+      "fiscal_year": 2026,
+      "released_date": "2026-03-13",
+      "uscis_chart": "Dates for Filing",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-april-2026.html",
+      "notes": [
+        "EB-2 Rest of World became Current (C) on Final Action chart.",
+        "Final month of FY2026 using Dates for Filing before USCIS switched to Final Action in May."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-04-01", "INDIA": "2023-04-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "C", "CHINA": "2021-09-01", "INDIA": "2014-07-15", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-3": { "ROW": "2024-06-01", "CHINA": "2021-06-15", "INDIA": "2013-11-15", "MEXICO": "2024-06-01", "PHILIPPINES": "2023-08-01" },
+        "EB-3-OW": { "ROW": "2022-01-01", "CHINA": "2018-12-01", "INDIA": "2013-11-15", "MEXICO": "2022-01-01", "PHILIPPINES": "2021-10-01" },
+        "EB-4": { "ROW": "2021-07-15", "CHINA": "2021-07-15", "INDIA": "2021-07-15", "MEXICO": "2021-07-15", "PHILIPPINES": "2021-07-15" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-08-15", "INDIA": "2022-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-08-01", "INDIA": "2023-08-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "C", "CHINA": "2022-01-01", "INDIA": "2014-12-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-3": { "ROW": "2024-08-01", "CHINA": "2022-01-01", "INDIA": "2014-08-15", "MEXICO": "2024-08-01", "PHILIPPINES": "2023-10-01" },
+        "EB-3-OW": { "ROW": "2022-06-01", "CHINA": "2019-10-01", "INDIA": "2014-08-15", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-01-01", "CHINA": "2022-01-01", "INDIA": "2022-01-01", "MEXICO": "2022-01-01", "PHILIPPINES": "2022-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-10-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    },
+    {
+      "month": "2026-07",
+      "label": "July 2026",
+      "fiscal_year": 2026,
+      "released_date": "2026-06-15",
+      "uscis_chart": "Final Action Dates",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-july-2026.html",
+      "notes": [
+        "EB-2 India and EB-5 India (unreserved) became Unavailable (U) after exhausting FY2026 annual limits.",
+        "USCIS required Final Action Dates for employment-based filings."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-06-01", "INDIA": "2022-10-15", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "C", "CHINA": "2021-09-01", "INDIA": "U", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-3": { "ROW": "2024-08-01", "CHINA": "2021-12-22", "INDIA": "2014-01-01", "MEXICO": "2024-08-01", "PHILIPPINES": "2023-08-01" },
+        "EB-3-OW": { "ROW": "2022-01-01", "CHINA": "2019-10-01", "INDIA": "2014-01-01", "MEXICO": "2022-01-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-01-01", "CHINA": "2022-01-01", "INDIA": "2022-01-01", "MEXICO": "2022-01-01", "PHILIPPINES": "2022-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-12-01", "INDIA": "U", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-08-01", "INDIA": "2023-08-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "C", "CHINA": "2022-01-01", "INDIA": "2014-12-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-3": { "ROW": "2024-08-01", "CHINA": "2022-01-01", "INDIA": "2014-08-15", "MEXICO": "2024-08-01", "PHILIPPINES": "2023-10-01" },
+        "EB-3-OW": { "ROW": "2022-06-01", "CHINA": "2019-10-01", "INDIA": "2014-08-15", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-06-01", "CHINA": "2022-06-01", "INDIA": "2022-06-01", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-06-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-12-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    },
+    {
+      "month": "2026-09",
+      "label": "September 2026",
+      "fiscal_year": 2026,
+      "released_date": "2026-08-14",
+      "uscis_chart": "Final Action Dates",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-september-2026.html",
+      "notes": [
+        "Final month of FY2026 (annual worldwide EB limit finalized at 186,317).",
+        "EB-4 advanced to Dec 15, 2022; EB-2 and EB-5 India remained Unavailable pending FY2027 reset."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-07-01", "INDIA": "2022-10-15", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "C", "CHINA": "2021-09-01", "INDIA": "U", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-3": { "ROW": "2024-09-01", "CHINA": "2022-01-01", "INDIA": "2014-01-01", "MEXICO": "2024-09-01", "PHILIPPINES": "2023-08-01" },
+        "EB-3-OW": { "ROW": "2022-01-01", "CHINA": "2019-10-01", "INDIA": "2014-01-01", "MEXICO": "2022-01-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-12-15", "CHINA": "2022-12-15", "INDIA": "2022-12-15", "MEXICO": "2022-12-15", "PHILIPPINES": "2022-12-15" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-12-01", "INDIA": "U", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-08-01", "INDIA": "2023-08-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "C", "CHINA": "2022-01-01", "INDIA": "2014-12-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-3": { "ROW": "2024-09-01", "CHINA": "2022-01-01", "INDIA": "2014-08-15", "MEXICO": "2024-09-01", "PHILIPPINES": "2023-10-01" },
+        "EB-3-OW": { "ROW": "2022-06-01", "CHINA": "2019-10-01", "INDIA": "2014-08-15", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2023-01-01", "CHINA": "2023-01-01", "INDIA": "2023-01-01", "MEXICO": "2023-01-01", "PHILIPPINES": "2023-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-12-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    },
+    {
+      "month": "2026-10",
+      "label": "October 2026",
+      "fiscal_year": 2027,
+      "released_date": "2026-09-18",
+      "uscis_chart": "Dates for Filing",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-october-2026.html",
+      "notes": [
+        "Start of Fiscal Year 2027 — USCIS switched back to Dates for Filing for all employment-based categories.",
+        "EB-2 Rest of World retrogressed from Current to Jan 1, 2025; EB-3 ROW retrogressed to May 15, 2024.",
+        "EB-2 India reopened at Nov 1, 2013 and EB-5 India reopened at Dec 1, 2023."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-07-01", "INDIA": "2023-02-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2025-01-01", "CHINA": "2021-10-01", "INDIA": "2013-11-01", "MEXICO": "2025-01-01", "PHILIPPINES": "2025-01-01" },
+        "EB-3": { "ROW": "2024-05-15", "CHINA": "2022-01-08", "INDIA": "2014-01-01", "MEXICO": "2024-05-15", "PHILIPPINES": "2023-08-15" },
+        "EB-3-OW": { "ROW": "2022-01-01", "CHINA": "2019-10-01", "INDIA": "2014-01-01", "MEXICO": "2022-01-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-12-15", "CHINA": "2022-12-15", "INDIA": "2022-12-15", "MEXICO": "2022-12-15", "PHILIPPINES": "2022-12-15" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-12-01", "INDIA": "2023-12-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2024-07-01", "INDIA": "2024-07-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2026-03-15", "CHINA": "2023-01-01", "INDIA": "2015-01-15", "MEXICO": "2026-03-15", "PHILIPPINES": "2026-03-15" },
+        "EB-3": { "ROW": "2024-08-01", "CHINA": "2024-04-01", "INDIA": "2015-01-15", "MEXICO": "2024-08-01", "PHILIPPINES": "2024-01-01" },
+        "EB-3-OW": { "ROW": "2022-06-01", "CHINA": "2020-10-01", "INDIA": "2015-01-15", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-06-01" },
+        "EB-4": { "ROW": "2025-01-01", "CHINA": "2025-01-01", "INDIA": "2025-01-01", "MEXICO": "2025-01-01", "PHILIPPINES": "2025-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2021-03-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    },
+    {
+      "month": "2026-11",
+      "label": "November 2026",
+      "fiscal_year": 2027,
+      "released_date": "2026-10-22",
+      "uscis_chart": "Dates for Filing",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-november-2026.html",
+      "notes": [
+        "EB-2 Rest of World Final Action jumped +3 months to Apr 1, 2025; EB-3 ROW advanced +1 month to Jun 15, 2024.",
+        "EB-1 China advanced +1 month to Aug 1, 2023; EB-3 India advanced +3 weeks to Jan 22, 2014.",
+        "USCIS continued using Dates for Filing for all employment-based categories."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-08-01", "INDIA": "2023-02-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2025-04-01", "CHINA": "2021-10-01", "INDIA": "2013-11-01", "MEXICO": "2025-04-01", "PHILIPPINES": "2025-04-01" },
+        "EB-3": { "ROW": "2024-06-15", "CHINA": "2022-01-22", "INDIA": "2014-01-22", "MEXICO": "2024-06-15", "PHILIPPINES": "2023-08-15" },
+        "EB-3-OW": { "ROW": "2022-06-01", "CHINA": "2019-10-01", "INDIA": "2014-01-22", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-12-15", "CHINA": "2022-12-15", "INDIA": "2022-12-15", "MEXICO": "2022-12-15", "PHILIPPINES": "2022-12-15" },
+        "EB-5": { "ROW": "C", "CHINA": "2016-12-01", "INDIA": "2023-12-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2024-07-01", "INDIA": "2024-07-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2026-03-15", "CHINA": "2023-01-01", "INDIA": "2015-01-15", "MEXICO": "2026-03-15", "PHILIPPINES": "2026-03-15" },
+        "EB-3": { "ROW": "2024-08-01", "CHINA": "2024-04-01", "INDIA": "2015-01-15", "MEXICO": "2024-08-01", "PHILIPPINES": "2024-01-01" },
+        "EB-3-OW": { "ROW": "2022-07-01", "CHINA": "2020-10-01", "INDIA": "2015-01-15", "MEXICO": "2022-07-01", "PHILIPPINES": "2022-06-01" },
+        "EB-4": { "ROW": "2025-01-01", "CHINA": "2025-01-01", "INDIA": "2025-01-01", "MEXICO": "2025-01-01", "PHILIPPINES": "2025-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2021-03-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    },
+    {
+      "month": "2026-12",
+      "label": "December 2026",
+      "fiscal_year": 2027,
+      "released_date": "2026-11-27",
+      "uscis_chart": "Dates for Filing",
+      "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",
+      "notes": [
+        "All EB-1, EB-2, EB-3, and EB-4 cutoff dates held steady from November 2026; EB-5 unreserved China advanced +1 month to Jan 1, 2017.",
+        "DOS Retrogression Warning: State Department noted retrogression may be necessary in coming months to stay within FY2027 annual limits.",
+        "USCIS accepts Dates for Filing for all employment-based I-485 filings in December 2026.",
+        "Non-minister Religious Workers (SR) category expires Dec 11, 2026 unless extended by Congress."
+      ],
+      "final_action": {
+        "EB-1": { "ROW": "C", "CHINA": "2023-08-01", "INDIA": "2023-02-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2025-04-01", "CHINA": "2021-10-01", "INDIA": "2013-11-01", "MEXICO": "2025-04-01", "PHILIPPINES": "2025-04-01" },
+        "EB-3": { "ROW": "2024-06-15", "CHINA": "2022-01-22", "INDIA": "2014-01-22", "MEXICO": "2024-06-15", "PHILIPPINES": "2023-08-15" },
+        "EB-3-OW": { "ROW": "2022-06-01", "CHINA": "2019-10-01", "INDIA": "2014-01-22", "MEXICO": "2022-06-01", "PHILIPPINES": "2022-01-01" },
+        "EB-4": { "ROW": "2022-12-15", "CHINA": "2022-12-15", "INDIA": "2022-12-15", "MEXICO": "2022-12-15", "PHILIPPINES": "2022-12-15" },
+        "EB-5": { "ROW": "C", "CHINA": "2017-01-01", "INDIA": "2023-12-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      },
+      "dates_for_filing": {
+        "EB-1": { "ROW": "C", "CHINA": "2024-07-01", "INDIA": "2024-07-01", "MEXICO": "C", "PHILIPPINES": "C" },
+        "EB-2": { "ROW": "2026-03-15", "CHINA": "2023-01-01", "INDIA": "2015-01-15", "MEXICO": "2026-03-15", "PHILIPPINES": "2026-03-15" },
+        "EB-3": { "ROW": "2024-08-01", "CHINA": "2024-04-01", "INDIA": "2015-01-15", "MEXICO": "2024-08-01", "PHILIPPINES": "2024-01-01" },
+        "EB-3-OW": { "ROW": "2022-07-01", "CHINA": "2020-10-01", "INDIA": "2015-01-15", "MEXICO": "2022-07-01", "PHILIPPINES": "2022-06-01" },
+        "EB-4": { "ROW": "2025-01-01", "CHINA": "2025-01-01", "INDIA": "2025-01-01", "MEXICO": "2025-01-01", "PHILIPPINES": "2025-01-01" },
+        "EB-5": { "ROW": "C", "CHINA": "2021-03-01", "INDIA": "2024-05-01", "MEXICO": "C", "PHILIPPINES": "C" }
+      }
+    }
+  ]
+}

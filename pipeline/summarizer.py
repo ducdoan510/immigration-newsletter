@@ -198,17 +198,17 @@ def _build_llm_prompt(
         "EB-1, EB-2/NIW, EB-3, and EB-5.\n\n"
         "Using ONLY the grounded JSON context below, return a valid JSON object (no markdown fences) with this exact schema:\n"
         "{\n"
-        '  "headline": "Sharp 8-14 word editorial headline covering this week\'s biggest global tech immigration theme",\n'
-        '  "executive_summary": "3 crisp sentences covering ROW, India, and China Visa Bulletin posture, DOL PERM timelines, and top agency/visa news.",\n'
-        '  "top_takeaways": ["5 bullet strings covering (1) ROW/Global EB, (2) India backlog & EB-2/EB-3/H-4, (3) China EB-1/EB-2/EB-3/EB-5, (4) DOL PERM/PWD, (5) Top policy or nonimmigrant/student/Day 1 CPT development"],\n'
+        '  "headline": "Sharp 8-14 word editorial headline capturing this week\'s biggest policy, court, or adjudication development",\n'
+        '  "executive_summary": "2-3 crisp sentences synthesizing the real-world shift this week (court rulings, agency rulemaking, filing-window risks) WITHOUT repeating raw tables of cutoff dates.",\n'
+        '  "top_takeaways": ["4 to 5 punchy, high-signal bullets formatted as \'Theme: What happened — why it matters / what to do.\' Focus on court rulings, Federal Register rules, adjudication shifts, and retrogression risks. Do NOT list raw Visa Bulletin dates or DOL day counts already shown in the KPI cards."],\n'
         '  "track_summaries": {\n'
-        '    "green_card_eb": "2-sentence synthesis for EB-1/EB-2/EB-3, PERM, and Visa Bulletin across ROW, India, and China",\n'
-        '    "eb5_investor": "2-sentence synthesis for EB-5 Unreserved cutoffs (China/India/ROW), Rural/High-Unemployment/Infrastructure Set-Asides (Current), concurrent I-485 filing, and regional center news",\n'
+        '    "green_card_eb": "2-sentence synthesis for EB-1/EB-2/EB-3, PERM rulemaking, and filing-window strategy",\n'
+        '    "eb5_investor": "2-sentence synthesis for EB-5 Set-Aside concurrent filing, Unreserved demand, and regional center news",\n'
         '    "work_visas": "2-sentence synthesis for H-1B, H-4 EAD, L-1, and O-1",\n'
-        '    "student_exchange": "2-sentence synthesis for F-1/OPT/STEM OPT, Day 1 CPT compliance/RFEs, and J-1",\n'
+        '    "student_exchange": "2-sentence synthesis for F-1/OPT/STEM OPT, Day 1 CPT court/RFE developments, and J-1",\n'
         '    "policy_enforcement": "2-sentence synthesis for Federal Register, USCIS, DHS, and consular policy"\n'
         "  },\n"
-        '  "action_checklist": ["4 concrete things visa holders across ROW, India, China, EB-5, and student/Day 1 CPT/work tracks should verify this week"]\n'
+        '  "action_checklist": ["4 concrete, practical steps visa holders should take this week"]\n'
         "}\n\n"
         "Do not invent dates, rules, or numbers not present in the context. Never give individualized legal advice.\n\n"
         f"CONTEXT:\n{json.dumps(context, indent=2)}"
@@ -271,6 +271,21 @@ def _call_openai(prompt: str, api_key: str, model: str) -> dict[str, Any] | None
         return None
 
 
+def _infer_takeaway_theme(s: SignalItem) -> tuple[str, str]:
+    title_l = s.title.lower()
+    if any(k in title_l for k in ("injunction", "blocks", "blocked", "judge", "circuit", "court", "lawsuit")):
+        return "Court Ruling", "Monitor legal posture and employer/DSO guidance before making status changes."
+    if s.source_type == "official" or any(k in title_l for k in ("proposes", "proposed rule", "final rule", "modernizing", "removal of", "removing deference", "fees")):
+        return "Federal Rulemaking", "Check comment deadlines, effective dates, and whether pending filings are affected."
+    if any(k in title_l for k in ("denied", "denial", "rfe", "scrutiny", "audit")):
+        return "Adjudication Trend", "Tighten evidentiary documentation and avoid assuming routine approvals."
+    if "EB-5" in s.visa_tags:
+        return "EB-5 Window", "Reserved set-asides remain Current across all countries, keeping concurrent I-485 filing open."
+    if "Day 1 CPT" in s.visa_tags or "F-1" in s.visa_tags:
+        return "F-1 / CPT Watch", "Confirm SEVIS authorization and DSO documentation before renewing work status."
+    return "Policy Watch", f"Reported by {s.source}."
+
+
 def _build_deterministic_narrative(
     vb_data: dict[str, Any],
     dol_data: DolProcessingSnapshot,
@@ -278,55 +293,63 @@ def _build_deterministic_narrative(
     grouped: dict[str, list[SignalItem]],
     signals: list[SignalItem],
 ) -> dict[str, Any]:
-    """Multi-country structured briefing generated without an LLM API key."""
+    """Story-driven, actionable weekly briefing generated without an LLM API key."""
     latest_vb = vb_data["latest"]
-    moves_count = len(vb_data.get("notable_moves", []))
     by_code = {s["country"]: s for s in spotlights}
-
-    row = by_code.get("ROW", {})
     india = by_code.get("INDIA", {})
     china = by_code.get("CHINA", {})
 
-    perm_90 = dol_data.perm_analyst_days.get("Last 90 Days")
-    perm_pwd = dol_data.pwd_queues.get("PERM", {}).get("oews_receipt_date")
-    h1b_pwd = dol_data.pwd_queues.get("H-1B", {}).get("oews_receipt_date")
+    # Pick up to 4 distinct high-impact story takeaways (diverse across themes/tags)
+    takeaways: list[str] = []
+    used_themes: set[str] = set()
+    used_primary_tags: set[str] = set()
 
-    headline = (
-        f"{latest_vb['label']} Visa Bulletin Holds Across ROW, India & China as USCIS Keeps {latest_vb['uscis_chart']}"
-        if moves_count <= 2
-        else f"{latest_vb['label']} Visa Bulletin Moves Across {moves_count} Cutoffs & Fresh Agency Signals"
+    for s in signals:
+        if "Visa Bulletin" in s.visa_tags and s.source_type == "news":
+            continue
+        theme, implication = _infer_takeaway_theme(s)
+        primary_tag = next((t for t in s.visa_tags if t != "Policy"), "Policy")
+        if primary_tag in used_primary_tags and theme in used_themes:
+            continue
+        takeaways.append(f"{theme} ({primary_tag}): {s.title} — {implication}")
+        used_themes.add(theme)
+        used_primary_tags.add(primary_tag)
+        if len(takeaways) >= 4:
+            break
+
+    # Add 1 actionable Visa Bulletin window/risk takeaway (not a dry list of dates)
+    has_warning = any("warning" in n.lower() for n in latest_vb.get("notes", []))
+    if has_warning:
+        takeaways.append(
+            f"Filing Window Risk ({latest_vb['label']}): USCIS kept {latest_vb['uscis_chart']} open this month, "
+            "but DOS warned retrogression may follow — file complete I-485 packages now if your priority date qualifies."
+        )
+    else:
+        takeaways.append(
+            f"Filing Strategy ({latest_vb['label']}): USCIS accepts {latest_vb['uscis_chart']} for all employment-based cases; "
+            f"EB-3 continues leading EB-2 on Final Action for both India ({india.get('eb3_fa', '—')}) and China ({china.get('eb3_fa', '—')})."
+        )
+
+    lead_story = next(
+        (s for s in signals if "Visa Bulletin" not in s.visa_tags),
+        signals[0] if signals else None,
     )
-
-    perm_clause = (
-        f"DOL PERM Analyst Review averages {perm_90} days (90-day window) with PERM Prevailing Wage processing {perm_pwd} filings."
-        if perm_90 and perm_pwd
-        else "DOL FLAG processing queues remain a primary bottleneck for employer-sponsored green card timelines."
+    headline = (
+        f"PERM Overhaul, Court Rulings & {latest_vb['label']} Retrogression Warning Shape Tech Visas"
+        if any("perm" in s.title.lower() for s in signals[:15])
+        and any("block" in s.title.lower() or "injunction" in s.title.lower() for s in signals[:15])
+        else (
+            f"{lead_story.title[:82]} — Plus {latest_vb['label']} Filing Window"
+            if lead_story
+            else f"{latest_vb['label']} US Tech Immigration Weekly Briefing"
+        )
     )
 
     exec_summary = (
-        f"In {latest_vb['label']}, USCIS continues accepting employment-based I-485 filings under the "
-        f"{latest_vb['uscis_chart']} chart across all chargeability areas — holding EB-2 Final Action at "
-        f"{row.get('eb2_fa', '—')} (ROW), {china.get('eb2_fa', '—')} (China), and {india.get('eb2_fa', '—')} (India), "
-        f"while China EB-5 Unreserved advanced to {china.get('eb5_fa', '—')} and all EB-5 Set-Asides remain Current. {perm_clause} "
-        f"This edition synthesizes {len(signals)} verified signals spanning Federal Register rulemaking, law firm alerts, and tech visa news."
+        f"Beyond a quiet {latest_vb['label']} Visa Bulletin where USCIS kept {latest_vb['uscis_chart']} open "
+        f"(while DOS warned of potential retrogression ahead), the real movement this week is in courts and federal rulemaking: "
+        f"key shifts span PERM labor-market rules, F-1/CPT limits, EB-1A scrutiny, and EAD renewal policy across {len(signals)} tracked updates."
     )
-
-    takeaways: list[str] = [
-        f"Rest of World (ROW): EB-1 Current; EB-2 holds at {row.get('eb2_fa')} Final Action / {row.get('eb2_dff')} Filing; EB-3 at {row.get('eb3_fa')} / {row.get('eb3_dff')}.",
-        f"India Backlog Watch: EB-1 at {india.get('eb1_fa')} (Filing: {india.get('eb1_dff')}); EB-3 ({india.get('eb3_fa')}) continues leading EB-2 ({india.get('eb2_fa')}) on Final Action while both share a {india.get('eb2_dff')} Filing cutoff.",
-        f"China & EB-5 Watch: EB-1 holds at {china.get('eb1_fa')}; EB-3 ({china.get('eb3_fa')}) leads EB-2 ({china.get('eb2_fa')}); EB-5 Unreserved China advanced +1 mo to {china.get('eb5_fa')} while Rural/TEA/Infrastructure Set-Asides stay Current for all countries.",
-    ]
-    if perm_90:
-        takeaways.append(
-            f"DOL FLAG ({dol_data.as_of_label}): PERM Analyst Review at {perm_90} days (90d avg); "
-            f"PWD OEWS queues processing PERM ({perm_pwd or 'N/A'}) and H-1B ({h1b_pwd or 'N/A'})."
-        )
-    if any("warning" in n.lower() for n in latest_vb.get("notes", [])):
-        warn = next(n for n in latest_vb["notes"] if "warning" in n.lower())
-        takeaways.append(warn)
-    elif signals:
-        lead = signals[0]
-        takeaways.append(f"Top monitored signal [{lead.source}]: {lead.title}")
 
     def _summarize_group(items: list[SignalItem], fallback: str) -> str:
         if not items:
@@ -370,10 +393,10 @@ def _build_deterministic_narrative(
     }
 
     checklist = [
-        f"Check your priority date against the {latest_vb['label']} {latest_vb['uscis_chart']} chart — USCIS allows early I-485 filing this month, and DOS flagged possible retrogression ahead.",
-        "India & China EB-2/EB-3 applicants: compare EB-3 Final Action lead vs EB-2, and evaluate whether EB-5 Rural/TEA Set-Asides (currently 'C' for all countries) or EB-1A fit long-term timelines.",
-        "Employers & PERM candidates: budget ~4 months for Prevailing Wage (OEWS) plus ~10–11 months for PERM Analyst Review before locking in a priority date.",
-        "F-1/OPT, Day 1 CPT, J-1, H-1B, and L-1 holders: verify SEVIS/CPT documentation, consular stamping wait times, and I-94 expiration dates ahead of international travel.",
+        f"If your priority date beats the {latest_vb['label']} {latest_vb['uscis_chart']} cutoff, prepare a complete I-485 filing now before potential retrogression.",
+        "If renewing an EAD (H-4 EAD, OPT, or I-485 EAD), file early — do not rely on automatic extensions given recent USCIS rulemaking.",
+        "Employers & PERM candidates: review the proposed DOL PERM labor-market test changes and budget ~14–15 months combined for PWD + PERM.",
+        "F-1/OPT, Day 1 CPT, J-1, H-1B, and L-1 holders: verify SEVIS/CPT documentation, consular stamping wait times, and I-94 expiration dates before travel.",
     ]
 
     return {

@@ -213,6 +213,19 @@ def _recency_boost(published_at: str, now: datetime) -> float:
         return 0.0
 
 
+HIGH_IMPACT_RE = re.compile(
+    r"\b(final\s+rule|proposed\s+rule|injunction|blocks?|blocked|federal\s+judge|"
+    r"circuit|lawsuit|overhaul|proposes|removal\s+of|removing\s+deference|"
+    r"denied\s+more|denial|rfe|fee\s+increase|fees|lottery|modernizing|ban|halts?)\b",
+    re.I,
+)
+
+GENERIC_VB_RECAP_RE = re.compile(
+    r"\b(check\s+details|what\s+the\s+.*visa\s+bulletin\s+means|waiting\s+for\s+a\s+us\s+green\s+card|no\s+relief|brings\s+bad\s+news)\b",
+    re.I,
+)
+
+
 def score_and_dedupe_signals(
     items: Iterable[SignalItem],
     tracked_visas: list[str],
@@ -241,13 +254,24 @@ def score_and_dedupe_signals(
 
         base = SOURCE_BASE_WEIGHT.get(item.source_type, 2.0)
         tag_matches = sum(1 for t in item.visa_tags if t.upper() in tracked_set)
-        vb_bonus = 1.6 if "Visa Bulletin" in item.visa_tags else 0.0
+        rule_bonus = 1.4 if item.document_type in ("Rule", "Proposed Rule") else 0.0
+        impact_bonus = 1.3 if HIGH_IMPACT_RE.search(item.title) else 0.0
+        recap_penalty = -1.8 if GENERIC_VB_RECAP_RE.search(item.title) else 0.0
+        vb_bonus = 0.6 if ("Visa Bulletin" in item.visa_tags and recap_penalty == 0.0) else 0.0
         region_bonus = 0.45 if any(r in ("INDIA", "CHINA", "VIETNAM") for r in item.region_tags) else 0.0
         community_bonus = min(1.5, (item.points or 0) / 100.0) if item.points else 0.0
         recency = _recency_boost(item.published_at, now_dt)
 
         item.relevance_score = round(
-            base + min(2.4, tag_matches * 0.8) + vb_bonus + region_bonus + community_bonus + recency,
+            base
+            + min(2.0, tag_matches * 0.6)
+            + rule_bonus
+            + impact_bonus
+            + vb_bonus
+            + region_bonus
+            + community_bonus
+            + recency
+            + recap_penalty,
             2,
         )
 

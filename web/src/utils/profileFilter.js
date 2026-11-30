@@ -153,8 +153,47 @@ export function pickTopBriefingStories(filteredSignals, profile, maxStories = 5)
   return picked;
 }
 
+function inferInsight(signal) {
+  const titleL = (signal.title || '').toLowerCase();
+  const tags = signal.visa_tags || [];
+  const primaryTag = tags.find((t) => SPECIFIC_VISA_TAGS.has(t)) || 'Policy';
+
+  if (/\b(injunction|blocks?|blocked|judge|circuit|court|lawsuit)\b/.test(titleL)) {
+    return {
+      theme: `Court Ruling · ${primaryTag}`,
+      why: 'Active litigation directly affects enforcement — verify guidance with your employer or DSO before changing status.',
+    };
+  }
+  if (
+    signal.source_type === 'official' ||
+    /\b(proposes|proposed rule|final rule|modernizing|removal of|removing deference|fees?)\b/.test(titleL)
+  ) {
+    return {
+      theme: `Federal Rulemaking · ${primaryTag}`,
+      why: 'Formal agency rule change — watch effective dates, comment windows, and stricter renewal or recruitment standards.',
+    };
+  }
+  if (/\b(denied|denial|rfe|scrutiny|audit|uphill|battle|restrictions)\b/.test(titleL)) {
+    return {
+      theme: `Adjudication & Risk · ${primaryTag}`,
+      why: 'Signals higher USCIS or legislative scrutiny — strengthen documentation and avoid assuming routine approvals.',
+    };
+  }
+  if (tags.includes('EB-5')) {
+    return {
+      theme: 'EB-5 Window',
+      why: 'RIA reserved set-asides remain Current across all countries, keeping concurrent I-526E + I-485 filing open.',
+    };
+  }
+  return {
+    theme: `Policy Watch · ${primaryTag}`,
+    why: `Key development tracked from ${signal.source}.`,
+  };
+}
+
 /**
- * Build concise, profile-focused briefing copy (headline, executive summary, key takeaways, checklist).
+ * Build story-driven, actionable briefing copy (headline, executive summary, key takeaways, checklist)
+ * without repeating raw Visa Bulletin dates or DOL day counts already shown in the KPI Strip.
  */
 export function buildProfileBriefingCopy(snapshot, profile, filteredSignals) {
   const digest = snapshot.latest_digest;
@@ -162,103 +201,96 @@ export function buildProfileBriefingCopy(snapshot, profile, filteredSignals) {
   const dol = snapshot.dol_flag;
   const charge = profile.chargeability || 'ALL';
   const trackedSet = new Set(profile.tracked_visas || []);
-  const allVisasSelected = trackedSet.size >= SPECIFIC_VISA_TAGS.size;
-
-  // Use the full pre-generated editorial copy only when viewing All Countries + All Tracks
-  if (charge === 'ALL' && allVisasSelected) {
-    return {
-      headline: digest.headline,
-      executiveSummary: digest.executive_summary,
-      takeaways: digest.top_takeaways || [],
-      checklist: digest.action_checklist || [],
-    };
-  }
-
   const dosCountry = resolveDosCountry(charge);
   const label = charge === 'ALL' ? 'All Countries' : COUNTRY_LABELS[charge] || charge;
   const primaryCat = profile.primary_eb_category || 'EB-2';
   const analytics = vb.backlog_analytics?.by_country?.[dosCountry];
-  const primaryStats = analytics?.categories?.[primaryCat];
-  const faVal = vb.latest.final_action?.[primaryCat]?.[dosCountry];
   const dffVal = vb.latest.dates_for_filing?.[primaryCat]?.[dosCountry];
-  const eb1Val = vb.latest.final_action?.['EB-1']?.[dosCountry];
-  const eb3Val = vb.latest.final_action?.['EB-3']?.[dosCountry];
-  const eb5Val = vb.latest.final_action?.['EB-5']?.[dosCountry];
   const perm90 = dol?.perm_analyst_days?.['Last 90 Days'];
   const permPwd = dol?.pwd_queues?.PERM?.oews_receipt_date;
-  const h1bPwd = dol?.pwd_queues?.['H-1B']?.oews_receipt_date;
 
-  const selectedTrackList = Array.from(trackedSet).join(', ');
-  const rowNote =
-    charge === 'VIETNAM'
-      ? 'Vietnam uses the DOS Rest of World (ROW) Visa Bulletin column across all EB categories.'
-      : '';
+  // Build up to 4 story-backed Key Takeaways (diverse across visa tracks & themes, skipping generic VB recap spam)
+  const takeaways = [];
+  const usedTags = new Set();
+  const usedTitles = new Set();
 
+  for (const s of filteredSignals) {
+    if ((s.visa_tags || []).includes('Visa Bulletin') && s.source_type === 'news') {
+      continue;
+    }
+    const primaryTag = (s.visa_tags || []).find((t) => SPECIFIC_VISA_TAGS.has(t)) || 'Policy';
+    const norm = (s.title || '').toLowerCase().slice(0, 40);
+    if (usedTitles.has(norm)) continue;
+    if (usedTags.has(primaryTag) && takeaways.length >= 2) continue;
+
+    const { theme, why } = inferInsight(s);
+    takeaways.push({
+      theme,
+      headline: s.title,
+      why,
+      source: s.source,
+      url: s.url,
+    });
+    usedTags.add(primaryTag);
+    usedTitles.add(norm);
+    if (takeaways.length >= 4) break;
+  }
+
+  // Add 1 strategic Visa Bulletin / filing-window takeaway (the "so what", not raw date dump)
+  const hasRetrogressionWarning = (vb.latest.notes || []).some((n) =>
+    n.toLowerCase().includes('warning')
+  );
+  if (hasRetrogressionWarning && ['EB-1', 'EB-2', 'EB-3', 'EB-5'].some((eb) => trackedSet.has(eb))) {
+    takeaways.push({
+      theme: `Filing Window Risk · ${vb.latest.label}`,
+      headline: `USCIS kept ${vb.latest.uscis_chart} open this month, while DOS warned retrogression may follow`,
+      why:
+        charge === 'INDIA' || charge === 'CHINA'
+          ? `${analytics?.eb2_vs_eb3?.note || ''} Eligible applicants should file complete I-485 packages now rather than wait.`.trim()
+          : 'If your priority date qualifies under the filing chart, submit a complete I-485 now before a potential pullback.',
+      source: 'DOS Visa Bulletin',
+      url: vb.latest.source_url,
+    });
+  }
+
+  const allVisasSelected = trackedSet.size >= SPECIFIC_VISA_TAGS.size;
+  const leadStory = takeaways[0];
   const headline =
-    charge === 'ALL'
-      ? `${vb.latest.label} Briefing — Filtered to ${trackedSet.size} Visa Track${trackedSet.size === 1 ? '' : 's'}`
-      : `${label} Brief — ${vb.latest.label} ${primaryCat} at ${formatCutoff(faVal)} (${vb.latest.uscis_chart})`;
+    charge === 'ALL' && allVisasSelected
+      ? digest.headline
+      : leadStory
+      ? `${label} Brief: ${leadStory.headline.length > 74 ? `${leadStory.headline.slice(0, 71).trimEnd()}...` : leadStory.headline}`
+      : `${label} Weekly Immigration Brief (${vb.latest.label})`;
 
-  const executiveSummary = [
-    `Scoped to ${label} (${selectedTrackList}).`,
-    rowNote,
-    `For ${vb.latest.label}, USCIS accepts ${vb.latest.uscis_chart} — putting ${primaryCat} at ${formatCutoff(dffVal)} for filing and ${formatCutoff(faVal)} for final action (${primaryStats?.backlog_label || '—'} gap).`,
-    perm90 && (trackedSet.has('PERM') || trackedSet.has('EB-2') || trackedSet.has('EB-3'))
-      ? `DOL PERM Analyst Review averages ${perm90} days (90d avg), with PERM Prevailing Wage processing ${permPwd || '—'}.`
-      : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  const takeaways = [
-    `${label} (${vb.latest.label}): ${primaryCat} sits at ${formatCutoff(faVal)} Final Action / ${formatCutoff(dffVal)} Dates for Filing (USCIS chart: ${vb.latest.uscis_chart}).`,
-  ];
-
-  const otherEbParts = [];
-  if (trackedSet.has('EB-1') && primaryCat !== 'EB-1') otherEbParts.push(`EB-1 ${formatCutoff(eb1Val)}`);
-  if (trackedSet.has('EB-3') && primaryCat !== 'EB-3') otherEbParts.push(`EB-3 ${formatCutoff(eb3Val)}`);
-  if (trackedSet.has('EB-5')) otherEbParts.push(`EB-5 Unres. ${formatCutoff(eb5Val)} / Set-Asides Current`);
-  if (otherEbParts.length > 0) {
-    takeaways.push(`Other tracked EB cutoffs (${label}): ${otherEbParts.join(' · ')}.`);
-  }
-
-  if (analytics?.eb2_vs_eb3?.note && (trackedSet.has('EB-2') || trackedSet.has('EB-3'))) {
-    takeaways.push(`EB-2 vs EB-3 (${label}): ${analytics.eb2_vs_eb3.note}`);
-  }
-  if (perm90 && (trackedSet.has('PERM') || trackedSet.has('H-1B') || trackedSet.has('EB-2') || trackedSet.has('EB-3'))) {
-    takeaways.push(
-      `DOL FLAG (${dol?.as_of_label || 'Latest'}): PERM Analyst Review at ${perm90} days; PWD (OEWS) processing PERM (${permPwd || '—'}) & H-1B (${h1bPwd || '—'}).`
-    );
-  }
-  const warningNote = (vb.latest.notes || []).find((n) => n.toLowerCase().includes('warning'));
-  if (warningNote) {
-    takeaways.push(warningNote);
-  } else if (filteredSignals[0]) {
-    takeaways.push(`Top story [${filteredSignals[0].source}]: ${filteredSignals[0].title}`);
-  }
+  const executiveSummary =
+    charge === 'ALL' && allVisasSelected
+      ? digest.executive_summary
+      : [
+          `What matters this week for ${label} across your ${trackedSet.size} tracked visa categories:`,
+          leadStory ? `led by "${leadStory.headline}" (${leadStory.source}).` : '',
+          charge === 'VIETNAM'
+            ? 'Vietnam follows DOS Rest of World (ROW) Visa Bulletin cutoffs, where Dates for Filing remains open alongside a DOS retrogression caution.'
+            : `USCIS kept ${vb.latest.uscis_chart} open for ${vb.latest.label}, while court rulings and agency rulemaking drive the biggest practical shifts.`,
+        ]
+          .filter(Boolean)
+          .join(' ');
 
   const checklist = [
-    `Check your ${primaryCat} priority date against ${formatCutoff(dffVal)} (${vb.latest.uscis_chart}) for ${label}.`,
+    `If your ${primaryCat} priority date beats ${formatCutoff(dffVal)} (${vb.latest.uscis_chart}), file a complete I-485 now before any DOS retrogression.`,
   ];
+  if (trackedSet.has('Policy') || trackedSet.has('H-4 EAD') || trackedSet.has('F-1')) {
+    checklist.push(
+      'File EAD renewals early (H-4 EAD, OPT, or I-485 EAD) — do not rely on automatic extensions under recent USCIS rulemaking.'
+    );
+  }
   if (trackedSet.has('PERM') || trackedSet.has('EB-2') || trackedSet.has('EB-3')) {
     checklist.push(
-      `Budget DOL Prevailing Wage (${permPwd || 'current queue'}) plus ~${perm90 ? (perm90 / 30.4).toFixed(1) : '10.5'} months for PERM Analyst Review.`
+      `Review DOL's proposed PERM labor-market overhaul and plan ~${perm90 ? (perm90 / 30.4).toFixed(1) : '10.5'} mo PERM review on top of PWD (${permPwd || 'current queue'}).`
     );
   }
   if (trackedSet.has('EB-5')) {
     checklist.push(
-      `EB-5 Set-Asides (Rural, TEA, Infrastructure) remain Current for ${label} — concurrent I-526E + I-485 filing is open.`
-    );
-  }
-  if (
-    trackedSet.has('F-1') ||
-    trackedSet.has('Day 1 CPT') ||
-    trackedSet.has('H-1B') ||
-    trackedSet.has('J-1') ||
-    trackedSet.has('L-1')
-  ) {
-    checklist.push(
-      `Confirm visa stamp validity, I-94 dates, and SEVIS/CPT or employer compliance ahead of travel.`
+      `EB-5 Rural, TEA, and Infrastructure set-asides remain Current for ${label} — concurrent I-526E + I-485 filing stays open.`
     );
   }
 

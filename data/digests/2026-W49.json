@@ -1,6 +1,6 @@
 {
   "issue_id": "2026-W49",
-  "generated_at": "2026-11-30T07:56:13.456783+00:00",
+  "generated_at": "2026-11-30T09:25:44.998433+00:00",
   "generation_mode": "structured_fallback",
   "profile_snapshot": {
     "name": "US Tech Immigration Digest \u2014 All Tracks",
@@ -30,20 +30,20 @@
       "Policy"
     ]
   },
-  "headline": "December 2026 Visa Bulletin Holds Across ROW, India & China as USCIS Keeps Dates for Filing",
-  "executive_summary": "In December 2026, USCIS continues accepting employment-based I-485 filings under the Dates for Filing chart across all chargeability areas \u2014 holding EB-2 Final Action at 2025-04-01 (ROW), 2021-10-01 (China), and 2013-11-01 (India), while China EB-5 Unreserved advanced to 2017-01-01 and all EB-5 Set-Asides remain Current. DOL PERM Analyst Review averages 315 days (90-day window) with PERM Prevailing Wage processing August 2026 filings. This edition synthesizes 100 verified signals spanning Federal Register rulemaking, law firm alerts, and tech visa news.",
+  "headline": "PERM Overhaul, Court Rulings & December 2026 Retrogression Warning Shape Tech Visas",
+  "executive_summary": "Beyond a quiet December 2026 Visa Bulletin where USCIS kept Dates for Filing open (while DOS warned of potential retrogression ahead), the real movement this week is in courts and federal rulemaking: key shifts span PERM labor-market rules, F-1/CPT limits, EB-1A scrutiny, and EAD renewal policy across 77 tracked updates.",
   "top_takeaways": [
-    "Rest of World (ROW): EB-1 Current; EB-2 holds at 2025-04-01 Final Action / 2026-03-15 Filing; EB-3 at 2024-06-15 / 2024-08-01.",
-    "India Backlog Watch: EB-1 at 2023-02-01 (Filing: 2024-07-01); EB-3 (2014-01-22) continues leading EB-2 (2013-11-01) on Final Action while both share a 2015-01-15 Filing cutoff.",
-    "China & EB-5 Watch: EB-1 holds at 2023-08-01; EB-3 (2022-01-22) leads EB-2 (2021-10-01); EB-5 Unreserved China advanced +1 mo to 2017-01-01 while Rural/TEA/Infrastructure Set-Asides stay Current for all countries.",
-    "DOL FLAG (10/31/2026): PERM Analyst Review at 315 days (90d avg); PWD OEWS queues processing PERM (August 2026) and H-1B (July 2026).",
-    "DOS Retrogression Warning: State Department noted retrogression may be necessary in coming months to stay within FY2027 annual limits."
+    "Federal Rulemaking (PERM): Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program \u2014 Check comment deadlines, effective dates, and whether pending filings are affected.",
+    "Court Ruling (F-1): D. Mass.: Preliminary Injunction and Stay Block DHS Limits on F-1 CPT \u2014 Monitor legal posture and employer/DSO guidance before making status changes.",
+    "EB-5 Window (EB-5): December 2026 Visa Bulletin \u2014 Reserved set-asides remain Current across all countries, keeping concurrent I-485 filing open.",
+    "Court Ruling (EB-1): Ninth Circuit: EB-1A Denial Upheld Despite USCIS Threshold Errors \u2014 Monitor legal posture and employer/DSO guidance before making status changes.",
+    "Filing Window Risk (December 2026): USCIS kept Dates for Filing open this month, but DOS warned retrogression may follow \u2014 file complete I-485 packages now if your priority date qualifies."
   ],
   "action_checklist": [
-    "Check your priority date against the December 2026 Dates for Filing chart \u2014 USCIS allows early I-485 filing this month, and DOS flagged possible retrogression ahead.",
-    "India & China EB-2/EB-3 applicants: compare EB-3 Final Action lead vs EB-2, and evaluate whether EB-5 Rural/TEA Set-Asides (currently 'C' for all countries) or EB-1A fit long-term timelines.",
-    "Employers & PERM candidates: budget ~4 months for Prevailing Wage (OEWS) plus ~10\u201311 months for PERM Analyst Review before locking in a priority date.",
-    "F-1/OPT, Day 1 CPT, J-1, H-1B, and L-1 holders: verify SEVIS/CPT documentation, consular stamping wait times, and I-94 expiration dates ahead of international travel."
+    "If your priority date beats the December 2026 Dates for Filing cutoff, prepare a complete I-485 filing now before potential retrogression.",
+    "If renewing an EAD (H-4 EAD, OPT, or I-485 EAD), file early \u2014 do not rely on automatic extensions given recent USCIS rulemaking.",
+    "Employers & PERM candidates: review the proposed DOL PERM labor-market test changes and budget ~14\u201315 months combined for PWD + PERM.",
+    "F-1/OPT, Day 1 CPT, J-1, H-1B, and L-1 holders: verify SEVIS/CPT documentation, consular stamping wait times, and I-94 expiration dates before travel."
   ],
   "country_spotlights": [
     {
@@ -86,7 +86,7 @@
         "note": "EB-3 Final Action leads EB-2 by +2.7 mo (downgrade watch)."
       },
       "summary": "EB-1 Final Action sits at 2023-02-01 (3.8 yrs gap); EB-2 holds at 2013-11-01 (13.1 yrs) while EB-3 is at 2014-01-22. EB-3 Final Action leads EB-2 by +2.7 mo (downgrade watch). Filing cutoff (Jan 15, 2015 for EB-2/EB-3; Jul 1, 2024 for EB-1) remains open via USCIS Dates for Filing.",
-      "regional_signal_count": 7
+      "regional_signal_count": 12
     },
     {
       "country": "CHINA",
@@ -267,7 +267,7 @@
     ]
   },
   "dol_highlight": {
-    "fetched_at": "2026-11-30T07:56:07.418799+00:00",
+    "fetched_at": "2026-11-30T09:25:38.068935+00:00",
     "as_of_label": "10/31/2026",
     "source_url": "https://flag.dol.gov/processingtimes",
     "live_fetch_ok": true,
@@ -352,8 +352,29 @@
     {
       "id": "green_card_eb",
       "title": "Employment Green Cards, PERM & Visa Bulletin (EB-1 / EB-2 / EB-3)",
-      "summary": "December 2026 EB-1/EB-2/EB-3 cutoffs held across ROW, India, China, Mexico, and Philippines. Led by Business Today: \"US Visa Bulletin: China nearly 8 years ahead of India in EB-2, EB-3 green card queue\". Plus 5 additional tracked updates.",
+      "summary": "December 2026 EB-1/EB-2/EB-3 cutoffs held across ROW, India, China, Mexico, and Philippines. Led by Federal Register: \"Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program\". Plus 5 additional tracked updates.",
       "items": [
+        {
+          "id": "38244b71feb3",
+          "title": "Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program",
+          "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23370/modernizing-the-labor-market-test-and-improving-protections-for-us-workers-in-the-perm-immigrant",
+          "source": "Federal Register",
+          "source_type": "official",
+          "published_at": "2026-11-17",
+          "summary": "The Department of Labor (Department or DOL) proposes to amend its regulations regarding the certification of job opportunities offered by employers seeking to employ aliens on a permanent basis in the United States. This Notice of Proposed Rulemaking (NPRM or proposed rule) strengthens the standards by which the Department receives and reviews employers' app...",
+          "visa_tags": [
+            "PERM",
+            "Policy"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 8.7,
+          "agency": "Labor Department",
+          "document_type": "Proposed Rule",
+          "points": null,
+          "comments_url": ""
+        },
         {
           "id": "d721212746a4",
           "title": "US Visa Bulletin: China nearly 8 years ahead of India in EB-2, EB-3 green card queue",
@@ -372,30 +393,28 @@
             "INDIA",
             "CHINA"
           ],
-          "relevance_score": 8.85,
+          "relevance_score": 7.25,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "5eeb151a0b12",
-          "title": "US Visa Bulletin December 2026: India EB-1, EB-2, EB-3 dates unchanged. Check details",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdllPMVM2S0p6YVBfUHR2RzRsNkNSYkhGWkV6aTB0RTZLQzZtNm9WSDY3aUR6TXItYjZDZ0JfVlUtMjBYYWRrYlluRWpSUUE5X3VEVm04NU5LakItYmFoT2l0X2VBTTRYR0FWTGF5dy1va2JJLWFmX3VKbnRPak81eXYzZmpmSWwyUFJSTFJPRFM5amJNR0huUGVPUlc1MnlHeG5KOWk3VnlLUHhSUE52Z09YeTFtSTBmbERiM3BKUU0weW1JMmppUUNYSWg4SDFVQVZjMWVvdk5mSzDSAeABQVVfeXFMT0xkb0NoaS0yRWlCNGV0cEtMLVA0Y25PeTJrLTczQkdkR1JYbWlvRVluMWdfWUNTbGl1S3phSjVaTGRMSTdOd09Ed1Jub2FPUWdldTVqZXFkSVZUMkIxOWNuUG8xZnpiV25ZbGZWZTN5Q0V3Rl9zRE1vakFka3FObHVJcDhUZHNoOVY5MWFwcVhHTmgtcTAxQktFWnppdmd2Qi1aYTZSVjF0SXlVUHdtWU5fNEp0WWJseXhITWtiVWU1VkFtam5rU2JjcWhsbVJZeHU4NGgyXzNaMF9PVFdpNjA?oc=5",
-          "source": "Business Today",
-          "source_type": "news",
-          "published_at": "2026-11-27T16:03:05+00:00",
-          "summary": "",
+          "id": "859a71f40b24",
+          "title": "DOL Proposes Major Changes to the PERM Process",
+          "url": "https://www.murthy.com/2026/11/23/dol-proposes-major-changes-to-the-perm-process/",
+          "source": "Murthy Law Firm",
+          "source_type": "law_firm",
+          "published_at": "2026-11-23T18:32:49+00:00",
+          "summary": "The U.S. Department of Labor (DOL) published a proposed rule on November 17, 2026, that would substantially change the permanent labor certification (PERM) process. The proposal would eliminate Schedule A, expand recruitment and documentation requirements, and impose new restrictions related to l...",
           "visa_tags": [
-            "EB-1",
-            "EB-2",
-            "EB-3",
-            "Visa Bulletin"
+            "PERM",
+            "Policy"
           ],
           "region_tags": [
-            "INDIA"
+            "ALL"
           ],
-          "relevance_score": 8.85,
+          "relevance_score": 7.2,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -416,72 +435,49 @@
           "region_tags": [
             "CHINA"
           ],
-          "relevance_score": 8.25,
+          "relevance_score": 7.05,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "f5a6f267e892",
-          "title": "US Visa Bulletin November 2026: EB-2 unchanged, EB-3 Green Card dates advance for India",
-          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNcWZxSjFON0VuX3lSSTlGcnJ0NWN5TE1PUjBYcm5QN2c2MTYyX2xzUnNLcFpUUVFfTUdrY29kUDJFQmg5VnJSOG16NkNob0xCSHVlbUplS1VYLWFDeVg0WVk4NklJYlZSMDNuWGplWXVUZ0F6U3FJc19GVG1kYnR3R3d3ZWRHekhJekRuazBSSmtSdGk0X0tCcnBHZHNMZ09rVUlPQ0JwNkx5bUdGa3hMUk9fSGNYTERicm1XZGM1WDN1SUctOUVrM2pVOFR0b0Ytczc2MWZSdzZDa0RMQlRFajc4UTdRemhQQ0FFSDREQlBHb3U3NXBF0gH-AUFVX3lxTE03V0lzS1RIc0pmdjFGU3BxU3NvT1FPLXhkR0EtbHFFRVZDMUxoWnc2VGtodG04YmFCVHpGSzItUndFNWlkRkF0RTFHVEVRYktaZXMyLUlOMkpTRTY5SU8xYkhfbEl5T05DUV9HMjBfMlFxRWc3TV96dzBQVThBU1IzdWw5UFkwajQ2OUlvWkZpV2JTcEQ3ZzZIWjFkTGM4ODJubTFaTHR3TUZBbjJ4c2VIOUwwb3RNbHFmZU51endONVlZQjVsLW5ZRjB4OUVpck5ielRrZ251RnZ2eWR4cm84X09mU3pJa2NxUUpLZ0kycVJlVTBqUWdveG0wemNB?oc=5",
-          "source": "The Indian Express",
+          "id": "3d0baecc5039",
+          "title": "Ninth Circuit: EB-1A Denial Upheld Despite USCIS Threshold Errors",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSEtCZS1UTnlwZzBtT0l3b01fRGFsSldCMGd0ZHpycWsxR0lBZnVTY0dNZm5yYUhLcndxRUY5OFZKdndmdnZyZ2JHNkNkaFVkVWZpQlRVX0p5X0ZXWnVEbWtKRk5ZeWJJQURSdmdlVnhZWHVIcjQxSnloRzVfVVpmbnJFQ3d5bzlONnVZ?oc=5",
+          "source": "immigration-analytics.com",
           "source_type": "news",
-          "published_at": "2026-11-19T08:00:00+00:00",
+          "published_at": "2026-11-29T11:30:18+00:00",
           "summary": "",
           "visa_tags": [
-            "EB-2",
-            "EB-3",
-            "Visa Bulletin",
+            "EB-1",
             "Policy"
           ],
           "region_tags": [
-            "INDIA"
+            "ALL"
           ],
-          "relevance_score": 7.45,
+          "relevance_score": 6.9,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "10551e747518",
-          "title": "Waiting for a US Green Card? December Visa Bulletin Brings Bad News for Indians",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdkVQWmlDQ2JuNjVkVmN1d0hmRWwwOWQyNjdyd3hocGpTQjZ5U0I0R2VPN2UxSWZOTVNuU1dRWHRSYVphVlhNSkNySzlGcGJvWkJ2UHVETzYtX0NFRUFSX19LMkhYQVFYVTVvYXEtZ25QcndqNUVURGswNmplZnAzeVJMd21zSWdIakM1ZlZhTlExTVlHOUtnYUxoNmRkSnB1eWEzVdIBqgFBVV95cUxQY3pEejFMOEY0RTVwM2VEd2hpamlSRmtZbXloWlduejZIcmpfSGRDZXZFM3c2N1VJN2FReFZDV3F4YlRxX2ZBOWd0aHo4ZFRtcmpZeEZPcEQ5U0RDcFloNzZ3b2Nhb1h3eWVHSm5JSU9wMVJwYXozS1F5UXA0eENRM1duZzA1UFhHbzAzdkxsUDFrelp2clBRckdjc1JpaXhvdTdEQmpMOVFfQQ?oc=5",
-          "source": "Dynamite News",
+          "id": "ca1b1ce1138b",
+          "title": "For the first time, USCIS denied more EB-1A Einstein Visa petitions than it approved",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPU2FYUU53Smd4ZzEwVzdGcC1EZ0NNS3llc2J5dG4zUTBzZThGM2FaZDNsQ0tVRzZxaFpTMzI1V1BnSXNtMHNveHQ4czFLOWVYb29vVkV0dmJkQzB4X0JoMjNBaDZNY0JBblcxVmR5cnhZcE4tZjQ2c2Q1M3JkYUcxVlFUb1RyV1JzeGZKcDhobw?oc=5",
+          "source": "Latin Times",
           "source_type": "news",
-          "published_at": "2026-11-29T11:13:10+00:00",
+          "published_at": "2026-11-28T18:13:25+00:00",
           "summary": "",
           "visa_tags": [
-            "Visa Bulletin",
+            "EB-1",
             "Policy"
           ],
           "region_tags": [
-            "INDIA"
+            "ALL"
           ],
-          "relevance_score": 7.25,
-          "agency": "",
-          "document_type": "",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "1442ff3bfc1f",
-          "title": "US December 2026 Visa Bulletin out: What Indian green card applicants need to know",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPby02SGZRM25SamE1RjVneVdXZWtNdF81N3loTWN0T3hlM2lIOTZxU0ZRZFItbHl2MHNfODBubGVfSnI3TnNiTHVLcVRoWkk2ZkZteUNHbDJlRmNscHItUGtVTW5aWVlyMUYtVjh4UTdIRjdrVVZXazk0N1htc01qVk9sYWpoYnhPYU1vVm1tM3FxMTVGYWNlTmI4REpnb1h0ajFXN2doU2tLYjdwZGZ2MHp6S2hGWllaT1pPaENBeGpNZmhkOVNfVlZWdVY3NTRS0gHXAUFVX3lxTE92allMbGh1MnpYRm5feThGQXZJN0I1WGRfRV90bDB1MFhIU1dSb3pCUGh0blBXSEpHT19lNldsZmxUSkJfVDBKNWROR1psZGszZnZ3MDRPaUdxcXUtcm5laFVHM0ZFZWE4T2dydGsxWUt5eUNPQzQ0WVRwcmFfa2VsUWtqeTNPN3MzT3N3WVctT25sNUp0Y2xzNkpSZEFLclI4RGktd1I1YnBlZ05CcFJuMDBjYXZBUmx5TlN3T19zcmdoQzI4VVc1MzI4dzlXOVpPWWpZVHlz?oc=5",
-          "source": "The Financial Express",
-          "source_type": "news",
-          "published_at": "2026-11-28T17:22:34+00:00",
-          "summary": "",
-          "visa_tags": [
-            "Visa Bulletin",
-            "Policy"
-          ],
-          "region_tags": [
-            "INDIA"
-          ],
-          "relevance_score": 7.25,
+          "relevance_score": 6.9,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -492,71 +488,8 @@
     {
       "id": "eb5_investor",
       "title": "EB-5 Investor Green Card & Set-Asides (Unreserved, Rural & TEA)",
-      "summary": "EB-5 Set-Asides (Rural 20%, High-Unemployment TEA 10%, Infrastructure 2%) remain Current (C) for all countries \u2014 enabling concurrent I-485/EAD/AP filings for eligible U.S.-based investors. EB-5 Unreserved Final Action sits at 2017-01-01 for China (Filing: 2021-03-01), 2023-12-01 for India (Filing: 2024-05-01), and Current for ROW. Led by WR Immigration: \"EB-5 Reserved Categories Remain Current: December Visa Bulletin Keeps Concurrent Filing Open\". Plus 5 additional tracked updates.",
+      "summary": "EB-5 Set-Asides (Rural 20%, High-Unemployment TEA 10%, Infrastructure 2%) remain Current (C) for all countries \u2014 enabling concurrent I-485/EAD/AP filings for eligible U.S.-based investors. EB-5 Unreserved Final Action sits at 2017-01-01 for China (Filing: 2021-03-01), 2023-12-01 for India (Filing: 2024-05-01), and Current for ROW. Led by Martha L. Arias, Esq.: \"EB-5 Filing Fees Increase November 30, 2026: What Investors and Business Owners Need to Know\". Plus 5 additional tracked updates.",
       "items": [
-        {
-          "id": "9bd997ee2379",
-          "title": "EB-5 Reserved Categories Remain Current: December Visa Bulletin Keeps Concurrent Filing Open",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYzdfd1hCclV0NEtfQ1dhcmF4bVBncF9fd3Q2MjM1UW9wMkVFMTM0NVdiRFA3d2NlQ0IwQ3pFSnBQcnJTRWJEdHJsbVdacEZzQ3VFVWpBQmxrNlhGOVB6M192ODVNX0hSUXFXVVNFcGxaSlJLa3ZuRm9wQVBHbzRUYmgyTjN4UWtLeVFWRlgyQWw5UFA1MGZmdVBHX3NncXFxNzJnemtpYkpTZ2pIam5LRGQ5YU0?oc=5",
-          "source": "WR Immigration",
-          "source_type": "news",
-          "published_at": "2026-11-29T02:36:33+00:00",
-          "summary": "",
-          "visa_tags": [
-            "EB-5",
-            "Visa Bulletin"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 6.8,
-          "agency": "",
-          "document_type": "",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "98c2af32fcf4",
-          "title": "Agency Information Collection Activities: Extension, Without Change, of a Currently Approved Collection: Immigrant Petition by Standalone Investor, Immigrant Petition by Regional Center Investor; Correction",
-          "url": "https://www.federalregister.gov/documents/2026/09/18/2026-19136/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
-          "source": "Federal Register",
-          "source_type": "official",
-          "published_at": "2026-09-18",
-          "summary": "",
-          "visa_tags": [
-            "EB-5",
-            "Policy"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 5.8,
-          "agency": "Homeland Security Department",
-          "document_type": "Notice",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "258383c5ec0b",
-          "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Regional Center Designation; Application for Approval of an Investment in a Commercial Enterprise; Regional Center Annual Statement; Bona Fides of Persons Involved With Regional Center Program; Registration for Direct and Third-Party Promoters",
-          "url": "https://www.federalregister.gov/documents/2026/09/14/2026-18722/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
-          "source": "Federal Register",
-          "source_type": "official",
-          "published_at": "2026-09-14",
-          "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature...",
-          "visa_tags": [
-            "EB-5",
-            "Policy"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 5.8,
-          "agency": "Homeland Security Department",
-          "document_type": "Notice",
-          "points": null,
-          "comments_url": ""
-        },
         {
           "id": "e4d84496907b",
           "title": "EB-5 Filing Fees Increase November 30, 2026: What Investors and Business Owners Need to Know",
@@ -572,28 +505,48 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 5.3,
+          "relevance_score": 6.2,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "e27875722a8c",
-          "title": "BTM Consulting Unveils USCIS I-956F-Approved West Moonlight Valley Rural EB-5 Project",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSm5wbmdnU294UUNnbHBzTUo3SmZCcmd6MzlsX2V0ZDdCREtGc0FMRkd6NTU2NXlUU0VyRFdfcWQ4enJwblBCVkJlMVFlZ1pjcDRvMC03Z2dJOXN3N2Q5Qk5JeFVMVjVuUHhEdHEzRFJNZzFsWWZFZTVac25vcTd4ZmpoVl9PSjFHYzF2djd3WExLWHdpaEhkUnBIRDRYendGdE9xbVVPYzVhTWZURXNxVkdmeTNmT3JtNUhfLWpPM2xiR0lJbWhBYU1LdkgtOGV5NVZYS0psVVVGd0YzVlFnZDgtVzFRck0?oc=5",
-          "source": "FinancialContent",
+          "id": "9bd997ee2379",
+          "title": "EB-5 Reserved Categories Remain Current: December Visa Bulletin Keeps Concurrent Filing Open",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYzdfd1hCclV0NEtfQ1dhcmF4bVBncF9fd3Q2MjM1UW9wMkVFMTM0NVdiRFA3d2NlQ0IwQ3pFSnBQcnJTRWJEdHJsbVdacEZzQ3VFVWpBQmxrNlhGOVB6M192ODVNX0hSUXFXVVNFcGxaSlJLa3ZuRm9wQVBHbzRUYmgyTjN4UWtLeVFWRlgyQWw5UFA1MGZmdVBHX3NncXFxNzJnemtpYkpTZ2pIam5LRGQ5YU0?oc=5",
+          "source": "WR Immigration",
           "source_type": "news",
-          "published_at": "2026-11-24T03:20:00+00:00",
+          "published_at": "2026-11-29T02:36:33+00:00",
           "summary": "",
           "visa_tags": [
             "EB-5",
-            "Policy"
+            "Visa Bulletin"
           ],
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 5.3,
+          "relevance_score": 5.6,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "08a7cec7715e",
+          "title": "New US EB-5 Fees From November 30, 2026: What Changes",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBJa05Cc2hWUWY0TVZvM0tMc1h3V1NHcEhFem90eEJlZmRsZ3Q4eXVlNGM2SWVoRllNMW81M3lqbDloMHdFQ283TGdJN25IRXhta2JXTlZ2SnotTnpyaDk2MW1QdlFlVEduNTVGbzJn?oc=5",
+          "source": "Outbound Investment Group",
+          "source_type": "news",
+          "published_at": "2026-11-25T08:55:45+00:00",
+          "summary": "",
+          "visa_tags": [
+            "EB-5"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 5.6,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -614,7 +567,48 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 4.6,
+          "relevance_score": 5.5,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "e27875722a8c",
+          "title": "BTM Consulting Unveils USCIS I-956F-Approved West Moonlight Valley Rural EB-5 Project",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSm5wbmdnU294UUNnbHBzTUo3SmZCcmd6MzlsX2V0ZDdCREtGc0FMRkd6NTU2NXlUU0VyRFdfcWQ4enJwblBCVkJlMVFlZ1pjcDRvMC03Z2dJOXN3N2Q5Qk5JeFVMVjVuUHhEdHEzRFJNZzFsWWZFZTVac25vcTd4ZmpoVl9PSjFHYzF2djd3WExLWHdpaEhkUnBIRDRYendGdE9xbVVPYzVhTWZURXNxVkdmeTNmT3JtNUhfLWpPM2xiR0lJbWhBYU1LdkgtOGV5NVZYS0psVVVGd0YzVlFnZDgtVzFRck0?oc=5",
+          "source": "FinancialContent",
+          "source_type": "news",
+          "published_at": "2026-11-24T03:20:00+00:00",
+          "summary": "",
+          "visa_tags": [
+            "EB-5",
+            "Policy"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 4.9,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "1c5545789ec2",
+          "title": "EB-5 investor visa \u2014 Application Fees More Than Double Starting This Month",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5HS09lem5aZkUzSExhWG84cUpkcVhHRHd2NmNzaW5LUER2YlVSUkFyQjdJcmtWblVDNnZrS1M2U2FaemNiQm84aXBDQmRYa0F2ZFJxNHFUQTk3UmNoOWY5RDFBSkY4bjhSb2s1ckpOYi1sWGR3b1VseQ?oc=5",
+          "source": "The Korea Daily",
+          "source_type": "news",
+          "published_at": "2026-11-18T08:00:00+00:00",
+          "summary": "",
+          "visa_tags": [
+            "EB-5"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 4.9,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -625,8 +619,28 @@
     {
       "id": "work_visas",
       "title": "Work Visas & Spousal Work Auth (H-1B, H-4 EAD, L-1 & O-1)",
-      "summary": "Led by Murthy Law Firm: \"I am in L1B status and am being promoted to a managerial position. Can my employer change my classification to L1A and obtain the seven-year maximum period of stay?\". Plus 5 additional tracked updates.",
+      "summary": "Led by Murthy Law Firm: \"My spouse is changing their employer who is going to file a new change-of-employer H1B petition. Do I also need to file a new H-4 application for myself?\". Plus 5 additional tracked updates.",
       "items": [
+        {
+          "id": "e0cbc14c78ef",
+          "title": "My spouse is changing their employer who is going to file a new change-of-employer H1B petition. Do I also need to file a new H-4 application for myself?",
+          "url": "https://www.murthy.com/2026/11/24/my-spouse-is-changing-their-employer-who-is-going-to-file-a-new-change-of-employer-h1b-petition-do-i-also-need-to-file-a-new-h-4-application-for-myself/",
+          "source": "Murthy Law Firm",
+          "source_type": "law_firm",
+          "published_at": "2026-11-24T16:06:39+00:00",
+          "summary": "Answer Not necessarily. H-4 status is based on the principal spouse maintaining valid H1B status and is not tied to a specific H1B employer. However, if an H-4 application filed based on the prior employer\u2019s H1B petition or approval remains pending, we generally recommend filing... The post My sp...",
+          "visa_tags": [
+            "H-1B"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 5.3,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
         {
           "id": "c6ff4050bfb0",
           "title": "I am in L1B status and am being promoted to a managerial position. Can my employer change my classification to L1A and obtain the seven-year maximum period of stay?",
@@ -642,27 +656,7 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 5.6,
-          "agency": "",
-          "document_type": "",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "e0cbc14c78ef",
-          "title": "My spouse is changing their employer who is going to file a new change-of-employer H1B petition. Do I also need to file a new H-4 application for myself?",
-          "url": "https://www.murthy.com/2026/11/24/my-spouse-is-changing-their-employer-who-is-going-to-file-a-new-change-of-employer-h1b-petition-do-i-also-need-to-file-a-new-h-4-application-for-myself/",
-          "source": "Murthy Law Firm",
-          "source_type": "law_firm",
-          "published_at": "2026-11-24T16:06:39+00:00",
-          "summary": "Answer Not necessarily. H-4 status is based on the principal spouse maintaining valid H1B status and is not tied to a specific H1B employer. However, if an H-4 application filed based on the prior employer\u2019s H1B petition or approval remains pending, we generally recommend filing... The post My sp...",
-          "visa_tags": [
-            "H-1B"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 5.5,
+          "relevance_score": 5.2,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -682,7 +676,7 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 5.2,
+          "relevance_score": 5.0,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -702,49 +696,47 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 5.2,
+          "relevance_score": 5.0,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "f8084b6f2c69",
-          "title": "H-4 EAD Rescission Still Parked on DHS Long-Term Agenda",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPb1lQMm93d3dUaGo0eGEyazZiR3MtRHRYR1ZKTDBxT1hMWERxMGM3WTc4ZUVxSGFqVC1LTDZOZnNwTlNlaGNBY2t3cHFkQUxFOF9YVmZWVzFManI0cGxzdmx4MVh4R0tHbFVWSFVFVmhCUXRobFgzajBOcEVXekQwRHlwZ3VYSWJi?oc=5",
-          "source": "immigration-analytics.com",
+          "id": "8a35135e491e",
+          "title": "Kroger Targeted Over H-1B Visa Filings Amid Mass Layoffs",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOc3dmMU9qcTJ0VXBOeXlOV2E2eFZBc25PV2dBRUVpcHZQNkV5MDBWZG5NNDBnVi1xSFpEMkxnRVIyVWdSLUF3d21wUGpyS3RYWmcyWTRKVzhENzg4ckVFT2ZtNE5wMXktRzFCVUluZGdvY3JzT3FwNjdzQ0cxMTA5VHk5MlI0STJMVW0tOWI3WWszcVdI?oc=5",
+          "source": "Newsweek",
           "source_type": "news",
-          "published_at": "2026-11-20T08:00:00+00:00",
+          "published_at": "2026-11-26T15:51:00+00:00",
           "summary": "",
           "visa_tags": [
-            "H-4 EAD",
-            "Policy"
+            "H-1B"
           ],
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 4.6,
+          "relevance_score": 4.3,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "32f30efade87",
-          "title": "S99 PR Releases Three Guides to Press Evidence for O-1A and EB-1A Applicants",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNUZaVE56T1dLVUx0bHpDWFdMNDY3YVUzNTBmekR0RHJ0NDI0WHRkWHpDcVk5U2xQZFFKRVhtSmZhLUNMaktackotRnFjcHpKd2oxUUZSa3NkbDZsMXVqYzRjS3pCMk5zTVNvLUk2ajNRR1huTEU3NVItOHdHaVMtbmdncU10RnVwMGNGRFFiR20tODlVOThUN3JQZnNSUGNxalVTS1h2T2hZLUZUS2RSTHJhUUdQNDZpbXFR?oc=5",
-          "source": "www.entrepreneur.com",
+          "id": "ed9da5117f2c",
+          "title": "What is an H-1B visa?",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdzkyYUVBLUU0OWVqZ2UtWWdZcTlQajYxbGcyb0syRTNmUmcySUo2bmFPUUExemtDN3dSTzNBemV5LWtTaDJfbG15M1lENmFlNHhTbUI3dXB3cUh1N25ZWXpWUVFHdGZXdVM0WDRWU201QWtqM1BEZmlESXdvdkRiTVlQWjBidHlpMUNISy1tSVBka0E0ZjVEZVIwbXBKZmREdXc?oc=5",
+          "source": "The Des Moines Register",
           "source_type": "news",
-          "published_at": "2026-11-18T21:05:31+00:00",
+          "published_at": "2026-11-24T12:01:10+00:00",
           "summary": "",
           "visa_tags": [
-            "O-1",
-            "EB-1"
+            "H-1B"
           ],
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 4.6,
+          "relevance_score": 4.3,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -773,7 +765,7 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 6.8,
+          "relevance_score": 7.5,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -794,89 +786,87 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 6.3,
+          "relevance_score": 7.2,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "9c916946c0de",
-          "title": "Court blocks DHS policy limiting international student training opportunities",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTFBTTzRoRUxoNG9jWXdDeTlFYVg5WGo4U1JvU2ZSc1BTekdlUFpHUmpSZGg3XzRJN3dfcnZVcTEtLTlDcU5nb2pPTE5ka1F5Y0RJX2hnOHJ3NC04Rkl5enVsUVlYOVNPblZDVXFtXy1lZ3NaZ25rcU5GeU1pbXNnemZUQi1SMlBKejBZbmQtSzBDVDhxdElOejA5NzFDVC1SOHpaNFZqZ0J5bmxDVjZTQg?oc=5",
-          "source": "HR Dive",
-          "source_type": "news",
-          "published_at": "2026-11-24T16:08:32+00:00",
-          "summary": "",
-          "visa_tags": [
-            "F-1",
-            "Policy"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 5.3,
-          "agency": "",
-          "document_type": "",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "2556bdc9d5b1",
-          "title": "Chinese Nationals Seeking F-1 Status Inside the U.S. Are Running Into Proclamation 10043",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVG1zS3dsQmZGaFp2MUZhQ29xRV9tOE5sTXN5VjNxUkxIdjNYOUsyN2ZMNXNNZFRBSzZKN25vMktwQ0hLRzF4dVFKbDYzNGFCcmVaSXlmZ3l6ZGJwYXlPb3Ytay1LVVVfLUF1MW9XTjZyb2NOR1FtaHhYWDNDWG5MZE1LNC1YdEs2X3AwOFdkb01lbWZCOS02b0pVQ3hMdGMzcjFr?oc=5",
-          "source": "immigration-analytics.com",
+          "id": "3a55eff823b8",
+          "title": "US judge halts Trump administration's CPT internship curbs: what the ruling means for Indian students, F-1 visa holders and universities",
+          "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPczFYeDBkWHZyRDBOUWUtbThOb0NHWFFXRkFYLWFEdENqbm8xeXl1MDZPQ1lWYkdaS3p3QUVLcDNmSjFpSVU0UTdJODR2LVRxRjRydW1RRmx0VFpKazNTNm5lY2FYVVdlcUtScno3Skk3Rm5BSFg1cm13bmh2d001QmVGU2lDYldmTnRQRkRDMkR2MFdLNXpoc0VwMDB6TkotbExIb05uaUxzRjRkVjlYcnNJU05rdGZ3UXhtbmRNbGlMR1RabzFCb3FUSG9Na3g5eVRiNVlMc2lvZG9Cd1VxakhlMFpUVmdxNFRfUjhMS3VGYjBISGp4V090SktfbElvcGw0aXdrWHRCMDVFaFhoSjdPcXpMNG1Ua2o2MndVcFQ?oc=5",
+          "source": "Education Times",
           "source_type": "news",
           "published_at": "2026-11-19T08:00:00+00:00",
           "summary": "",
           "visa_tags": [
-            "F-1",
-            "Policy"
+            "F-1"
           ],
           "region_tags": [
-            "CHINA"
+            "INDIA"
           ],
-          "relevance_score": 5.05,
+          "relevance_score": 5.35,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "f5f67a084ab2",
-          "title": "Barnard resumes international student internship approvals",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQzhhamlRcWY4XzFVeGZFOEJnY2NvNE5KakhxenBBY1l0X2xhbFBQX2dZc3d2MnlhOEk0RWJfZEVOZDZmV2VZRGV1S21SOXRVMDVaUzlUeERheEhxWW02Z1JxeVNsdFQ3R1hNNVl3MFFHbkJJRUVhWU9nQ0lKWEtvTmgyMF9xNWJ1OGE0S1NUQ2pGN1hTbkVDN1ZzdXZSMVJ4Wk9FcmxUeEZGZ2lnWHc?oc=5",
-          "source": "Columbia Daily Spectator",
+          "id": "8619a2b4d365",
+          "title": "US court blocks Trump's CPT restrictions; Indian students could regain access to internships under F-1 vi",
+          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNWVlEY243RU54cThBU1dLWEkwbXdQVzJ0YmxidTBlUTlYelpaR29YSEQzYVMyT2dKaVlJWWVOc0FVQmdkOXNyRk1BcEVTeGwxanlMWlBJVGI0ckRPVUlvaUpDUklxdl9BWDVUVmxXQ3pWYXY1ZnB6TmhYUEI3R0lhNEs5WVh3OEtlamRvS1pVOHFUWU4xTWV3NzI2eXQtYjFIc2MxcUNqOVotTm1EbEVORlNNOV9HanZ6dWQ2Wm93bFFqNVJuQ3hkNDNvMjFaR1l6TFF0T1pIYkZnOHozSlk2Rk5tTERDYkpJYVNjVnd3NmhJeV9Sd2NBYUMwVEZyRjR4RlR2TDlLdjNoQmc0M3FYWFR2bENIWGlmc2fSAZ8CQVVfeXFMTkxUWDVVc1RzSkNSMHJneXVtMGtPQmlDNVpZbU5xZ0hfV0RhblpJZmJEUEQxZWVwRzBWRzZmWmRvbDlRUHZkTnhlbTZUN2hVR1B2cWNoRWR4X3pJdDVLNk1pLWE1VVdiajRaTE5hZklnSURsZmRadE5mWWt1dF9zUUdMTTBEem15ekM2eHR2Zk1sYndGZzVEZFJKX2JFUXJIRDV6SWp1cXBTOGZhTVI0cDRIdk1ScXRlTS1xQ1JoYjllNXQwMGJxRjBmVy1OZ21vYVVEZWlMZkdoOU92ZEVMeVdvUG9lYVg2YkFPTkNzSHAzUkRfZ1N0eWdzS2JQU1JkSG02VWp1dC02MHhhVy1USmZqRkdOMGJ1RVBCUHRuVmc?oc=5",
+          "source": "The Times of India",
           "source_type": "news",
-          "published_at": "2026-11-25T21:54:48+00:00",
+          "published_at": "2026-11-18T08:00:00+00:00",
           "summary": "",
           "visa_tags": [
             "F-1"
           ],
           "region_tags": [
-            "ALL"
+            "INDIA"
           ],
-          "relevance_score": 4.5,
+          "relevance_score": 5.35,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "fbee52e08aa1",
-          "title": "F-1 Hiring and Retention: What Recent Immigration Developments Mean for Employers",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNS3VhOVBSSU54anFvT1BZVHJPSmdheXpYTzRrak1FRkd1M0RuNl9zekE2cTdjaW9UUGM2dXY4TmxSYmVsY1h6UkxpamlWYTE3UkgyZXVtenlzbWtHTHg4bXB0SzdqZzktVlZQQ2tlVllLRGhHUXlkLVd0bXlhVm11NTltY2wyQQ?oc=5",
-          "source": "JD Supra",
+          "id": "4a6ca5454759",
+          "title": "Federal court temporarily blocks Curricular Practical Training (CPT) restrictions",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNc2FKZ3cwTmZKbVZSclZxdms4dEJmMWJ3TW1VbDhiMzd0bzRMRmVVZU94RG9TS0NPZ2lkaV9JMG9PSGE5T084S2tzd3h0MUV4bTdrZVRNRFo4RWpqeklWWkNuRXd0bWVkM3o4dTUzSFU4YW9aMGlkVEcwbnpXa0hXM3RhZzRJMmR1YWtuWlpKMmtid3hXRWxiT1U1VFA5dDRXYUtUMERsbXY2SksxMHZtdk9wRzBKOWp6eGhfXw?oc=5",
+          "source": "University of Colorado Boulder",
           "source_type": "news",
-          "published_at": "2026-11-20T20:22:15+00:00",
+          "published_at": "2026-11-19T08:00:00+00:00",
+          "summary": "",
+          "visa_tags": [
+            "Day 1 CPT"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 4.9,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "a45e418d66eb",
+          "title": "F-1 and OPT Indian students: 5 SEVIS checks as annual review starts Dec 2",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTWN2a0wzRXlsOHBQUkFGcTYtRnotOHZ3cjdmTENrcHJJZURQRGdHRnJFQjFTWFhqWTFWSzAySGdYWWlsY0pPM1Nqay0tUTlkLTVGejhjVnZJRFYwbTdaV1NXdWZCeWNBNGdoX0lqc3JvcTd3MnBrSmNIZ3hDYXNSVnNYZUhyWUlHTW9aSHd1YnVsSlRmSlQ4SEdHc0pDX3dx?oc=5",
+          "source": "FlipItMoney",
+          "source_type": "news",
+          "published_at": "2026-11-26T09:55:22+00:00",
           "summary": "",
           "visa_tags": [
             "F-1"
           ],
           "region_tags": [
-            "ALL"
+            "INDIA"
           ],
-          "relevance_score": 3.8,
+          "relevance_score": 4.75,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -887,15 +877,36 @@
     {
       "id": "policy_enforcement",
       "title": "Official Policy, Federal Register & Consular Updates",
-      "summary": "Led by The Indian Express: \"Waiting for a US Green Card? What the December 2026 Visa Bulletin means for Indians\". Plus 5 additional tracked updates.",
+      "summary": "Led by Murthy Law Firm: \"NewsFlash! DOL Proposes Major Changes to PERM Labor Certification\". Plus 5 additional tracked updates.",
       "items": [
         {
-          "id": "8cfdb497d02c",
-          "title": "Waiting for a US Green Card? What the December 2026 Visa Bulletin means for Indians",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPeTZQQXJud0MzQS0zRmk0QV8zdXROVnF5bW1LYnUyRGRHZmRGYUQ2OVVRV2JaVzNCQzhsdjRaYVJoRWVOaEFqelN4aVZWczVxLWNyMWNhSFp6UnFyeGY1RE9NVkd6LWZ5TGpQQzRtU2p6Mnpac2xMNmIzNUN5SXA4OHJYT3BGZGJEaGU2UFBxOTNjRnZWSWVKUS1wRlRJS1hOcXAtaGZaSkduOGw2MFZxR1NlbGxmazNhSmZTNDhCbkpNUU5LNEdSOTNScFQxdFVwZmRScDZ4c9IB3gFBVV95cUxNUFF2SlR0QlZMeHVVNGJZei03RFNBdk9paFdmcXdkZmtlQ2oxS1BTN3JCM1RxWjg4bTZvMDdrQmcxSHBsbG1pU0pQWnNFNmpMYlY2R3lxLXdnd05wcm5jYW1qMFdRaXk0WF9Xbi1Vc2VWTTFJSmhZMGxRQ2RBMTdTMm5MQlVoaU1USWM2Rmg3TmRfY3lUeEpXN1BLNk9Dcm1oU2EyZGdiV01hQjZLa2J5NUd3dVBCTU9DRkItVzZYRU14YkVLYmU1SVktbGMtMXN5RVlRYjdqY2E1OW81Mnc?oc=5",
-          "source": "The Indian Express",
+          "id": "ac44b0be82c1",
+          "title": "NewsFlash! DOL Proposes Major Changes to PERM Labor Certification",
+          "url": "https://www.murthy.com/2026/11/16/newsflash-dol-proposes-major-changes-to-perm-labor-certification/",
+          "source": "Murthy Law Firm",
+          "source_type": "law_firm",
+          "published_at": "2026-11-16T18:21:56+00:00",
+          "summary": "The U.S. Department of Labor (DOL) has placed a proposed rule on public inspection that would substantially change the PERM labor certification process used in many employment-based green card cases. Scheduled for publication in the Federal Register on November 17, 2026, the proposal would elimin...",
+          "visa_tags": [
+            "PERM",
+            "Policy"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 6.5,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "1442ff3bfc1f",
+          "title": "US December 2026 Visa Bulletin out: What Indian green card applicants need to know",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPby02SGZRM25SamE1RjVneVdXZWtNdF81N3loTWN0T3hlM2lIOTZxU0ZRZFItbHl2MHNfODBubGVfSnI3TnNiTHVLcVRoWkk2ZkZteUNHbDJlRmNscHItUGtVTW5aWVlyMUYtVjh4UTdIRjdrVVZXazk0N1htc01qVk9sYWpoYnhPYU1vVm1tM3FxMTVGYWNlTmI4REpnb1h0ajFXN2doU2tLYjdwZGZ2MHp6S2hGWllaT1pPaENBeGpNZmhkOVNfVlZWdVY3NTRS0gHXAUFVX3lxTE92allMbGh1MnpYRm5feThGQXZJN0I1WGRfRV90bDB1MFhIU1dSb3pCUGh0blBXSEpHT19lNldsZmxUSkJfVDBKNWROR1psZGszZnZ3MDRPaUdxcXUtcm5laFVHM0ZFZWE4T2dydGsxWUt5eUNPQzQ0WVRwcmFfa2VsUWtqeTNPN3MzT3N3WVctT25sNUp0Y2xzNkpSZEFLclI4RGktd1I1YnBlZ05CcFJuMDBjYXZBUmx5TlN3T19zcmdoQzI4VVc1MzI4dzlXOVpPWWpZVHlz?oc=5",
+          "source": "The Financial Express",
           "source_type": "news",
-          "published_at": "2026-11-28T09:57:12+00:00",
+          "published_at": "2026-11-28T17:22:34+00:00",
           "summary": "",
           "visa_tags": [
             "Visa Bulletin",
@@ -904,7 +915,51 @@
           "region_tags": [
             "INDIA"
           ],
-          "relevance_score": 7.25,
+          "relevance_score": 6.05,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "45d1671f33ae",
+          "title": "How Employers Can Prepare for Proposed PERM Changes",
+          "url": "https://www.murthy.com/2026/11/25/how-employers-can-prepare-for-proposed-perm-changes/",
+          "source": "Murthy Law Firm",
+          "source_type": "law_firm",
+          "published_at": "2026-11-25T17:01:46+00:00",
+          "summary": "The U.S. Department of Labor (DOL) has proposed significant changes to the permanent labor certification (PERM) process. The proposal could make recruitment longer, require more detailed documentation, and extend the period during which layoffs may affect a sponsored worker\u2019s green card case. Emp...",
+          "visa_tags": [
+            "PERM",
+            "Policy"
+          ],
+          "region_tags": [
+            "ALL"
+          ],
+          "relevance_score": 5.9,
+          "agency": "",
+          "document_type": "",
+          "points": null,
+          "comments_url": ""
+        },
+        {
+          "id": "f5a6f267e892",
+          "title": "US Visa Bulletin November 2026: EB-2 unchanged, EB-3 Green Card dates advance for India",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNcWZxSjFON0VuX3lSSTlGcnJ0NWN5TE1PUjBYcm5QN2c2MTYyX2xzUnNLcFpUUVFfTUdrY29kUDJFQmg5VnJSOG16NkNob0xCSHVlbUplS1VYLWFDeVg0WVk4NklJYlZSMDNuWGplWXVUZ0F6U3FJc19GVG1kYnR3R3d3ZWRHekhJekRuazBSSmtSdGk0X0tCcnBHZHNMZ09rVUlPQ0JwNkx5bUdGa3hMUk9fSGNYTERicm1XZGM1WDN1SUctOUVrM2pVOFR0b0Ytczc2MWZSdzZDa0RMQlRFajc4UTdRemhQQ0FFSDREQlBHb3U3NXBF0gH-AUFVX3lxTE03V0lzS1RIc0pmdjFGU3BxU3NvT1FPLXhkR0EtbHFFRVZDMUxoWnc2VGtodG04YmFCVHpGSzItUndFNWlkRkF0RTFHVEVRYktaZXMyLUlOMkpTRTY5SU8xYkhfbEl5T05DUV9HMjBfMlFxRWc3TV96dzBQVThBU1IzdWw5UFkwajQ2OUlvWkZpV2JTcEQ3ZzZIWjFkTGM4ODJubTFaTHR3TUZBbjJ4c2VIOUwwb3RNbHFmZU51endONVlZQjVsLW5ZRjB4OUVpck5ielRrZ251RnZ2eWR4cm84X09mU3pJa2NxUUpLZ0kycVJlVTBqUWdveG0wemNB?oc=5",
+          "source": "The Indian Express",
+          "source_type": "news",
+          "published_at": "2026-11-19T08:00:00+00:00",
+          "summary": "",
+          "visa_tags": [
+            "EB-2",
+            "EB-3",
+            "Visa Bulletin",
+            "Policy"
+          ],
+          "region_tags": [
+            "INDIA"
+          ],
+          "relevance_score": 5.85,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -925,91 +980,27 @@
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 6.8,
+          "relevance_score": 5.6,
           "agency": "",
           "document_type": "",
           "points": null,
           "comments_url": ""
         },
         {
-          "id": "38244b71feb3",
-          "title": "Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program",
-          "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23370/modernizing-the-labor-market-test-and-improving-protections-for-us-workers-in-the-perm-immigrant",
-          "source": "Federal Register",
-          "source_type": "official",
-          "published_at": "2026-11-17",
-          "summary": "The Department of Labor (Department or DOL) proposes to amend its regulations regarding the certification of job opportunities offered by employers seeking to employ aliens on a permanent basis in the United States. This Notice of Proposed Rulemaking (NPRM or proposed rule) strengthens the standards by which the Department receives and reviews employers' app...",
-          "visa_tags": [
-            "PERM",
-            "Policy"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 6.4,
-          "agency": "Labor Department",
-          "document_type": "Proposed Rule",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "45d1671f33ae",
-          "title": "How Employers Can Prepare for Proposed PERM Changes",
-          "url": "https://www.murthy.com/2026/11/25/how-employers-can-prepare-for-proposed-perm-changes/",
-          "source": "Murthy Law Firm",
+          "id": "9123a74cd789",
+          "title": "New Federal Lawsuit Seeks to Reopen Diversity Visa Green Card Lottery for 2027 and 2028",
+          "url": "https://www.visalawyerblog.com/new-federal-lawsuit-seeks-to-reopen-diversity-visa-green-card-lottery-for-2027-and-2028/",
+          "source": "Visa Lawyer Blog",
           "source_type": "law_firm",
-          "published_at": "2026-11-25T17:01:46+00:00",
-          "summary": "The U.S. Department of Labor (DOL) has proposed significant changes to the permanent labor certification (PERM) process. The proposal could make recruitment longer, require more detailed documentation, and extend the period during which layoffs may affect a sponsored worker\u2019s green card case. Emp...",
+          "published_at": "2026-11-04T02:26:23+00:00",
+          "summary": "On November 1, 2026, a new federal lawsuit, Ivannikov v. Rubio (Case No. 2:26-cv-12783), was filed in the U.S. District Court for the Central District of California, challenging the Trump administration\u2019s failure to open registration for the Diversity Visa (DV) Lottery Program. The lawsuit was fi...",
           "visa_tags": [
-            "PERM",
             "Policy"
           ],
           "region_tags": [
             "ALL"
           ],
-          "relevance_score": 6.3,
-          "agency": "",
-          "document_type": "",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "859a71f40b24",
-          "title": "DOL Proposes Major Changes to the PERM Process",
-          "url": "https://www.murthy.com/2026/11/23/dol-proposes-major-changes-to-the-perm-process/",
-          "source": "Murthy Law Firm",
-          "source_type": "law_firm",
-          "published_at": "2026-11-23T18:32:49+00:00",
-          "summary": "The U.S. Department of Labor (DOL) published a proposed rule on November 17, 2026, that would substantially change the permanent labor certification (PERM) process. The proposal would eliminate Schedule A, expand recruitment and documentation requirements, and impose new restrictions related to l...",
-          "visa_tags": [
-            "PERM",
-            "Policy"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 6.3,
-          "agency": "",
-          "document_type": "",
-          "points": null,
-          "comments_url": ""
-        },
-        {
-          "id": "3d0baecc5039",
-          "title": "Ninth Circuit: EB-1A Denial Upheld Despite USCIS Threshold Errors",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSEtCZS1UTnlwZzBtT0l3b01fRGFsSldCMGd0ZHpycWsxR0lBZnVTY0dNZm5yYUhLcndxRUY5OFZKdndmdnZyZ2JHNkNkaFVkVWZpQlRVX0p5X0ZXWnVEbWtKRk5ZeWJJQURSdmdlVnhZWHVIcjQxSnloRzVfVVpmbnJFQ3d5bzlONnVZ?oc=5",
-          "source": "immigration-analytics.com",
-          "source_type": "news",
-          "published_at": "2026-11-29T11:30:18+00:00",
-          "summary": "",
-          "visa_tags": [
-            "EB-1",
-            "Policy"
-          ],
-          "region_tags": [
-            "ALL"
-          ],
-          "relevance_score": 6.0,
+          "relevance_score": 5.3,
           "agency": "",
           "document_type": "",
           "points": null,
@@ -1019,12 +1010,12 @@
     }
   ],
   "stats": {
-    "total_signals": 100,
-    "official_count": 23,
+    "total_signals": 77,
+    "official_count": 2,
     "law_firm_count": 12,
-    "news_count": 64,
+    "news_count": 62,
     "community_count": 1,
-    "india_signals": 7,
+    "india_signals": 12,
     "china_signals": 3
   }
 }

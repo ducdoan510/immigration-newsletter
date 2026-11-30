@@ -202,12 +202,66 @@ export default function DigestView({
 
           <div className="takeaways-box">
             <h3 className="takeaways-title">
-              {isAllMode ? 'Key Takeaways This Week' : `Key Takeaways for ${countryLabel}`}
+              {isAllMode ? 'What Changed & Why It Matters' : `Key Insights for ${countryLabel}`}
             </h3>
-            <ul className="takeaways-list">
-              {copy.takeaways.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
+            <ul className="takeaways-list" style={{ listStyle: 'none', paddingLeft: 0, gap: '12px' }}>
+              {copy.takeaways.map((item, idx) =>
+                typeof item === 'string' ? (
+                  <li key={idx}>{item}</li>
+                ) : (
+                  <li
+                    key={idx}
+                    style={{
+                      paddingBottom: idx < copy.takeaways.length - 1 ? '10px' : 0,
+                      borderBottom:
+                        idx < copy.takeaways.length - 1
+                          ? '1px solid var(--border-subtle)'
+                          : 'none',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        flexWrap: 'wrap',
+                        marginBottom: '3px',
+                      }}
+                    >
+                      <span className="badge badge-navy">{item.theme}</span>
+                      {item.source && (
+                        <span style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                          {item.source}
+                        </span>
+                      )}
+                    </div>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ fontWeight: 600, color: 'var(--ink-primary)', fontSize: '0.93rem' }}
+                      >
+                        {item.headline}
+                      </a>
+                    ) : (
+                      <strong style={{ fontSize: '0.93rem' }}>{item.headline}</strong>
+                    )}
+                    {item.why && (
+                      <div
+                        style={{
+                          marginTop: '3px',
+                          fontSize: '0.84rem',
+                          color: 'var(--ink-secondary)',
+                          lineHeight: 1.48,
+                        }}
+                      >
+                        {item.why}
+                      </div>
+                    )}
+                  </li>
+                )
+              )}
             </ul>
           </div>
 

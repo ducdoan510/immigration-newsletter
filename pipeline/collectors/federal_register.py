@@ -99,6 +99,8 @@ def collect_federal_register(lookback_days: int = 90, max_items: int = 25) -> li
 
         if not title or not html_url:
             continue
+        if title.lower().startswith("agency information collection activities"):
+            continue
         if not is_tech_immigration_relevant(title, abstract):
             continue
 

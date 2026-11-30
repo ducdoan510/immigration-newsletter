@@ -9,7 +9,7 @@ import {
 } from '../utils/formatters';
 import {
   buildProfileBriefingCopy,
-  buildProfileSections,
+  pickTopBriefingStories,
 } from '../utils/profileFilter';
 import EmailPreviewFrame from './EmailPreviewFrame';
 
@@ -52,12 +52,12 @@ export default function DigestView({
     [snapshot, profile, filteredSignals]
   );
 
-  const sections = useMemo(
-    () => buildProfileSections(filteredSignals, digest.sections, profile),
-    [filteredSignals, digest.sections, profile]
+  // Strictly brief: top 5 curated stories across enabled tracks (full archive lives in Signal Feed)
+  const topStories = useMemo(
+    () => pickTopBriefingStories(filteredSignals, profile, 5),
+    [filteredSignals, profile]
   );
 
-  // Single-country KPI lookups
   const faCutoff = !isAllMode ? vb.latest.final_action?.[primaryCat]?.[dosCountry] || '—' : null;
   const dffCutoff = !isAllMode ? vb.latest.dates_for_filing?.[primaryCat]?.[dosCountry] || '—' : null;
   const faDelta = !isAllMode ? vb.deltas?.final_action?.[primaryCat]?.[dosCountry] : null;
@@ -74,7 +74,7 @@ export default function DigestView({
 
   return (
     <div>
-      {/* Executive KPI Strip: Global when ALL, strictly country-focused otherwise */}
+      {/* Executive KPI Strip */}
       {isAllMode ? (
         <section className="metrics-strip" aria-label="Global Visa Bulletin and DOL metrics">
           <div className="metric-cell">
@@ -168,11 +168,11 @@ export default function DigestView({
       )}
 
       <div className="briefing-layout">
-        {/* Main Editorial Briefing Sheet */}
+        {/* Main Executive Briefing Sheet — Concise 2-Minute Read */}
         <article className="sheet briefing-article">
           <div className="briefing-issue-bar">
             <span>
-              WEEKLY BRIEFING · ISSUE {digest.issue_id} ·{' '}
+              2-MIN EXECUTIVE BRIEF · ISSUE {digest.issue_id} ·{' '}
               {isAllMode ? 'ALL COUNTRIES' : countryLabel.toUpperCase()} ·{' '}
               {formatShortDate(digest.generated_at)}
             </span>
@@ -192,7 +192,7 @@ export default function DigestView({
                 style={{ padding: '5px 10px', fontSize: '0.76rem' }}
                 onClick={() => setShowEmailModal(true)}
               >
-                Preview Email HTML
+                Email Preview
               </button>
             </div>
           </div>
@@ -211,13 +211,13 @@ export default function DigestView({
             </ul>
           </div>
 
-          {/* Multi-Country Spotlight Grid shown ONLY in All-Countries mode */}
+          {/* Country Spotlights shown ONLY in All-Countries mode */}
           {isAllMode && spotlights.length > 0 && (
             <section style={{ marginBottom: '26px' }} aria-label="Country spotlights">
               <div className="section-rule">
-                <h3>Chargeability Spotlights — ROW, India &amp; China</h3>
+                <h3>Chargeability Snapshot — ROW, India &amp; China</h3>
                 <span className="section-rule-meta">
-                  {vb.latest.label} · Click any country to filter all tabs
+                  {vb.latest.label} · Click Filter to scope all tabs
                 </span>
               </div>
 
@@ -265,112 +265,100 @@ export default function DigestView({
                         </span>
                       )}
                     </div>
-
-                    <p
-                      style={{
-                        margin: 0,
-                        fontSize: '0.8rem',
-                        color: 'var(--ink-secondary)',
-                        lineHeight: 1.48,
-                      }}
-                    >
-                      {sp.summary}
-                    </p>
                   </div>
                 ))}
               </div>
-
-              {spotlights.length > 3 && (
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                    gap: '12px',
-                    marginTop: '-14px',
-                  }}
-                >
-                  {spotlights.slice(3).map((sp) => (
-                    <div
-                      key={sp.country}
-                      className="spotlight-card"
-                      style={{ padding: '11px 14px' }}
-                    >
-                      <div className="spotlight-top">
-                        <span className="spotlight-country" style={{ fontSize: '0.94rem' }}>
-                          {sp.label}
-                        </span>
-                        <span className="profile-summary-mono" style={{ fontSize: '0.74rem' }}>
-                          EB-2: {formatCompactCutoff(sp.eb2_fa)} · EB-3: {formatCompactCutoff(sp.eb3_fa)}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
             </section>
           )}
 
-          {/* Profile-Filtered Track Sections */}
-          {sections.map((section) => (
-            <section key={section.id} className="track-section">
-              <div className="section-rule">
-                <h3>{section.title}</h3>
-                <span className="section-rule-meta">{section.items.length} matching</span>
-              </div>
-              {isAllMode && section.summary && (
-                <p className="track-summary">{section.summary}</p>
-              )}
-              <div className="story-list">
-                {section.items.map((story) => (
-                  <div key={story.id} className="story-row">
-                    <a
-                      href={story.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="story-link"
+          {/* Strictly Concise Top 5 Must-Read Stories (Full stream lives in Signal Feed) */}
+          <section className="track-section" style={{ marginTop: '8px' }}>
+            <div className="section-rule">
+              <h3>Top {topStories.length} Must-Read Stories</h3>
+              <span className="section-rule-meta">
+                Curated from {filteredSignals.length} matching signals
+              </span>
+            </div>
+
+            <div className="story-list">
+              {topStories.map((story) => (
+                <div key={story.id} className="story-row">
+                  <div className="story-meta" style={{ marginTop: 0, marginBottom: '4px' }}>
+                    <span className="badge badge-navy">{story._trackLabel}</span>
+                    <span
+                      className={`badge ${
+                        story.source_type === 'law_firm'
+                          ? 'badge-forward'
+                          : 'badge-neutral'
+                      }`}
                     >
-                      {story.title}
-                    </a>
-                    <div className="story-meta">
-                      <span
-                        className={`badge ${
-                          story.source_type === 'official'
-                            ? 'badge-navy'
-                            : story.source_type === 'law_firm'
-                            ? 'badge-forward'
-                            : 'badge-neutral'
-                        }`}
-                      >
-                        {story.source}
-                      </span>
-                      {story.published_at && <span>{formatShortDate(story.published_at)}</span>}
-                      {(story.region_tags || [])
-                        .filter((r) => r !== 'ALL')
-                        .map((region) => (
-                          <span key={region} className="badge badge-warn">
-                            {region}
-                          </span>
-                        ))}
-                      {(story.visa_tags || []).slice(0, 3).map((tag) => (
-                        <span key={tag} className="badge badge-neutral">
-                          {tag}
+                      {story.source}
+                    </span>
+                    {story.published_at && <span>{formatShortDate(story.published_at)}</span>}
+                    {(story.region_tags || [])
+                      .filter((r) => r !== 'ALL')
+                      .map((region) => (
+                        <span key={region} className="badge badge-warn">
+                          {region}
                         </span>
                       ))}
-                    </div>
-                    {story.summary && <p className="story-summary">{story.summary}</p>}
                   </div>
-                ))}
-                {section.items.length === 0 && (
-                  <p className="story-summary">
-                    No new alerts for {isAllMode ? 'this track' : countryLabel} in this lookback window.
-                  </p>
-                )}
+                  <a
+                    href={story.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="story-link"
+                  >
+                    {story.title}
+                  </a>
+                  {story.summary && (
+                    <p className="story-summary">
+                      {story.summary.length > 180
+                        ? `${story.summary.slice(0, 177).trimEnd()}...`
+                        : story.summary}
+                    </p>
+                  )}
+                </div>
+              ))}
+
+              {topStories.length === 0 && (
+                <p className="story-summary">
+                  No matching stories for your active Profile filters this week. Try enabling more
+                  visa tracks in Profile.
+                </p>
+              )}
+            </div>
+
+            {filteredSignals.length > topStories.length && (
+              <div
+                style={{
+                  marginTop: '20px',
+                  paddingTop: '16px',
+                  borderTop: '1px solid var(--border-subtle)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <span style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                  Want the full searchable stream of all{' '}
+                  <strong>{filteredSignals.length}</strong> profile-matched updates?
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => onJumpToTab('signals')}
+                >
+                  Open Signal Feed ({filteredSignals.length}) →
+                </button>
               </div>
-            </section>
-          ))}
+            )}
+          </section>
         </article>
 
-        {/* Right Intelligence Rail — strictly reflects active Profile */}
+        {/* Right Intelligence Rail */}
         <aside className="briefing-sidebar">
           <div className="sheet sidebar-panel">
             <h3 className="sidebar-heading">
@@ -451,31 +439,10 @@ export default function DigestView({
               </p>
             )}
 
-            {(vb.latest.notes || []).slice(0, 2).map((note, idx) => (
-              <p
-                key={idx}
-                style={{
-                  fontSize: '0.82rem',
-                  color: note.toLowerCase().includes('warning')
-                    ? 'var(--amber)'
-                    : 'var(--ink-secondary)',
-                  background: note.toLowerCase().includes('warning')
-                    ? 'var(--amber-soft)'
-                    : 'transparent',
-                  padding: note.toLowerCase().includes('warning') ? '8px 10px' : '0',
-                  borderRadius: '4px',
-                  margin: '8px 0',
-                  lineHeight: 1.5,
-                }}
-              >
-                {note}
-              </p>
-            ))}
-
             <button
               type="button"
               className="btn btn-primary"
-              style={{ width: '100%', marginTop: '10px' }}
+              style={{ width: '100%', marginTop: '6px' }}
               onClick={() => onJumpToTab('visa-bulletin')}
             >
               Open Full Visa Bulletin →
@@ -487,46 +454,28 @@ export default function DigestView({
               <h3 className="sidebar-heading">
                 {isAllMode ? 'EB-5 Investor & Set-Asides' : `EB-5 — ${countryLabel}`}
               </h3>
-              <div className="mini-kv-list" style={{ marginBottom: '10px' }}>
+              <div className="mini-kv-list" style={{ marginBottom: '8px' }}>
                 <div className="mini-kv">
-                  <span className="mini-kv-key">Rural (20%) / TEA (10%) / Infra</span>
+                  <span className="mini-kv-key">Rural / TEA / Infra Set-Asides</span>
                   <span className="badge badge-forward">Current (C)</span>
                 </div>
                 {isAllMode ? (
                   <>
                     <div className="mini-kv">
-                      <span className="mini-kv-key">Unreserved — ROW</span>
-                      <span className="mini-kv-val" style={{ color: 'var(--forest)' }}>
-                        {formatCompactCutoff(vb.latest.final_action?.['EB-5']?.ROW)}
-                      </span>
-                    </div>
-                    <div className="mini-kv">
-                      <span className="mini-kv-key">Unreserved — China (FA / Filing)</span>
-                      <span className="mini-kv-val">
-                        {formatCompactCutoff(vb.latest.final_action?.['EB-5']?.CHINA)} /{' '}
-                        {formatCompactCutoff(vb.latest.dates_for_filing?.['EB-5']?.CHINA)}
-                      </span>
-                    </div>
-                    <div className="mini-kv">
-                      <span className="mini-kv-key">Unreserved — India (FA / Filing)</span>
-                      <span className="mini-kv-val">
-                        {formatCompactCutoff(vb.latest.final_action?.['EB-5']?.INDIA)} /{' '}
-                        {formatCompactCutoff(vb.latest.dates_for_filing?.['EB-5']?.INDIA)}
+                      <span className="mini-kv-key">Unreserved — ROW / China / India</span>
+                      <span className="mini-kv-val" style={{ fontSize: '0.76rem' }}>
+                        C / {formatCompactCutoff(vb.latest.final_action?.['EB-5']?.CHINA)} /{' '}
+                        {formatCompactCutoff(vb.latest.final_action?.['EB-5']?.INDIA)}
                       </span>
                     </div>
                   </>
                 ) : (
                   <>
                     <div className="mini-kv">
-                      <span className="mini-kv-key">Unreserved — Final Action</span>
+                      <span className="mini-kv-key">Unreserved (FA / Filing)</span>
                       <span className="mini-kv-val">
-                        {formatCutoff(vb.latest.final_action?.['EB-5']?.[dosCountry])}
-                      </span>
-                    </div>
-                    <div className="mini-kv">
-                      <span className="mini-kv-key">Unreserved — Dates for Filing</span>
-                      <span className="mini-kv-val">
-                        {formatCutoff(vb.latest.dates_for_filing?.['EB-5']?.[dosCountry])}
+                        {formatCompactCutoff(vb.latest.final_action?.['EB-5']?.[dosCountry])} /{' '}
+                        {formatCompactCutoff(vb.latest.dates_for_filing?.['EB-5']?.[dosCountry])}
                       </span>
                     </div>
                   </>
@@ -535,13 +484,12 @@ export default function DigestView({
               <p
                 style={{
                   margin: 0,
-                  fontSize: '0.8rem',
+                  fontSize: '0.78rem',
                   color: 'var(--ink-secondary)',
-                  lineHeight: 1.48,
+                  lineHeight: 1.45,
                 }}
               >
-                All three RIA set-aside categories remain Current — enabling concurrent Form
-                I-526E + I-485/EAD/AP filing for eligible U.S.-based investors.
+                RIA reserved set-asides remain Current — concurrent I-526E + I-485/EAD/AP open.
               </p>
             </div>
           )}
@@ -581,18 +529,11 @@ export default function DigestView({
                   ))}
                 </div>
               )}
-
-              <div style={{ marginTop: '12px', fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                Source:{' '}
-                <a href={dol?.source_url} target="_blank" rel="noreferrer">
-                  flag.dol.gov/processingtimes
-                </a>
-              </div>
             </div>
           )}
 
           <div className="sheet sidebar-panel">
-            <h3 className="sidebar-heading">Weekly Action Checklist</h3>
+            <h3 className="sidebar-heading">Action Checklist</h3>
             <ul className="checklist-items">
               {copy.checklist.map((item, idx) => (
                 <li key={idx}>{item}</li>
